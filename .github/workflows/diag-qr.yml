@@ -1,0 +1,12 @@
+name: diag-qr
+on:
+  push:
+    branches: [diag-qr]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for s in zwy-roy zwy-allen zwy-kaine; do
+            curl -sS -m 20 -o b.html "https://kainnne.com/$s/?v=$RANDOM"; echo "RESULT $s $(grep -oE 'location.replace\([^)]*\)' b.html)"
+          done
