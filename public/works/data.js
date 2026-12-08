@@ -99,7 +99,7 @@ window.SITE = {
   // 哲威揚的工研院課程那句取自哲威揚官網 v7 的課程頁原文（104 沒有寫）。
   ROLES: {
     zwy: {
-      lead: "我與兩位夥伴共同創立哲威揚科技（ZWY TECH），擔任共同創辦人與產品長。團隊作品 AirLock「地端語音接待與進場查核系統」獲得 2026 Agentic AI on the Edge Hackathon 新北特別獎。",
+      lead: "我是哲威揚科技（ZWY TECH）共同創辦人暨產品長（CPO），主要負責地端 AI 產品規劃。團隊作品 AirLock「地端語音接待與進場查核系統」獲得 2026 Agentic AI on the Edge Hackathon 新北特別獎。",
       items: [
         "AirLock 結合電腦視覺與 AI Agents，針對半導體廠區、國際學校等高安全需求場域，串接訪客接待、身分辨識、聯繫受訪者、審核與進場核准流程。",
         "我們在單一主機上並行執行兩個經 NVFP4 量化的 30B 模型，並將訪客說話結束到系統語音回覆的延遲，由 1.85 秒降至 226 毫秒。",

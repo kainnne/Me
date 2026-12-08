@@ -2,11 +2,11 @@
 
 ![朱璽 Kaine Zhu](/resume/assets/portrait.jpg)
 
-AI Application Engineer · AI Agent Product Development · AI Adoption & UI/UX
+Co-founder and Chief Product Officer (CPO), ZWY TECH · AI Agent Product Development · AI Adoption & UI/UX
 
-Working draft · Updated September 28, 2026. Future goals and editorial feedback are included at the end for ongoing revision.
+Working draft · Updated December 9, 2026. Future goals and editorial feedback are included at the end for ongoing revision.
 
-I am an AI Engineer / Digital Learning Engineer at Kang Chiao International School, working on AI applications, workflow improvements and staff training. I start with the work colleagues already do, create a video, presentation or front-end prototype they can examine, and discuss which methods could become part of their daily workflow.
+At ZWY TECH, I plan on-premises AI products and help companies adopt AI and train staff. I also work as an AI Engineer / Digital Learning Engineer at Kang Chiao International School, working on AI applications, workflow improvements and staff training. I start with the work colleagues already do, create a video, presentation or front-end prototype they can examine, and discuss which methods could become part of their daily workflow.
 
 Outside work, I continue to develop my own products. I care about UI/UX, including first impressions, interaction feedback and small usability details. I also work on data, integration, testing and deployment. My delivered work includes a client’s AI document processing platform and LumaReader, an open-source Markdown reader and editor.
 

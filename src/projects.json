@@ -3,19 +3,25 @@
     "id": "zwy",
     "number": "00",
     "title": "ZWY TECH",
-    "eyebrow": "AI INTEGRATION · FIRMWARE · ELECTROMECHANICAL",
+    "eyebrow": { "en": "On-premises AI development", "zh": "地端 AI 開發" },
     "description": {
-      "en": "ZWY TECH: AI integration, firmware, and electromechanical engineering.",
-      "zh": "哲威揚科技：企業 AI 導入、韌體與機電整合。"
+      "en": "Kaine Zhu is co-founder and Chief Product Officer (CPO) at ZWY TECH, where the team builds on-premises AI systems across software, firmware, and hardware.",
+      "zh": "朱璽是哲威揚科技共同創辦人暨產品長（CPO），團隊整合前後端、韌體與硬體，開發地端 AI 系統。"
     },
     "features": [
-      { "en": "Enterprise AI integration", "zh": "企業 AI 導入" },
-      { "en": "Loop Engineering", "zh": "Loop Engineering 導入" },
-      { "en": "Training and workshops", "zh": "教育訓練與企業內訓" },
-      { "en": "Firmware and electromechanical projects", "zh": "韌體與機電整合接案" }
+      { "en": "Enterprise AI adoption, hands-on staff training, and follow-up support", "zh": "企業 AI 導入、實作內訓與後續陪跑" },
+      { "en": "Loop Engineering: integrating AI agents into development cycles", "zh": "Loop Engineering：把 AI Agent 放進開發迴圈" },
+      { "en": "Custom hardware and firmware for interactive devices and smart hardware", "zh": "硬體與韌體客製開發，涵蓋互動裝置與智慧硬體" },
+      { "en": "Product artwork and interfaces designed by the team, with AI assistance", "zh": "產品美術與介面由團隊親自設計，AI 輔助製作" }
     ],
     "category": "product",
-    "tags": ["Edge AI", "Firmware", "Electromechanical"],
+    "tags": [
+      { "en": "On-premises AI", "zh": "地端 AI" },
+      { "en": "Enterprise AI training", "zh": "企業 AI 內訓" },
+      "Loop Engineering",
+      { "en": "Hardware and firmware", "zh": "硬體與韌體" },
+      { "en": "Product design", "zh": "產品設計" }
+    ],
     "color": "blue",
     "featured": true,
     "status": "live",

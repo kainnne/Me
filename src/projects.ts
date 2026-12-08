@@ -8,11 +8,11 @@ export type Project = {
   id: string;
   number: string;
   title: string;
-  eyebrow: string;
+  eyebrow: string | LocalizedText;
   description: LocalizedText;
   features: LocalizedText[];
   category: Exclude<ProjectCategory, "all">;
-  tags: string[];
+  tags: (string | LocalizedText)[];
   color: "rose" | "lilac" | "peach" | "blue" | "berry";
   featured?: boolean;
   hidden?: boolean;

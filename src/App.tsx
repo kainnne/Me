@@ -239,7 +239,7 @@ function ProjectCard({ project, index, language }: { project: Project; index: nu
       </div>
 
       <div className="project-copy">
-        <p className="project-eyebrow">{project.eyebrow}</p>
+        <p className="project-eyebrow">{typeof project.eyebrow === "string" ? project.eyebrow : project.eyebrow[language]}</p>
         <h2>{project.title}</h2>
         <p className="project-description" lang={language === "en" ? "en" : "zh-Hant"}>
           {project.description[language]}

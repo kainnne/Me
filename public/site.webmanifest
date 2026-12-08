@@ -1,7 +1,7 @@
 {
   "name": "Kain³e",
   "short_name": "Kain³e",
-  "description": "Kain³e 是 Kaine Zhu（朱璽）的個人作品入口，展示 Apps、UI / UX、AI、Machine Learning、Markdown 知識工具與音樂創作。",
+  "description": "朱璽（Kaine Zhu）是哲威揚科技（ZWY TECH）共同創辦人暨產品長（CPO），主要開發地端 AI 產品、協助企業導入 AI。Kain³e 收錄他的應用程式、知識工具與音樂作品。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fff7fc",

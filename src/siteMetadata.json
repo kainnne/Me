@@ -1,10 +1,10 @@
 {
   "siteUrl": "https://kainnne.com/",
   "siteName": "Kain³e",
-  "title": "Kain³e（Kaine Zhu／朱璽）— Apps、UI / UX、AI 與音樂作品",
-  "description": "Kain³e 是 Kaine Zhu（朱璽）的個人作品入口，展示 Apps、UI / UX、AI、Machine Learning、Markdown 知識工具與音樂創作。",
-  "openGraphDescription": "探索 Kaine Zhu（朱璽）的 Apps、UI / UX、AI、Machine Learning、知識工具與音樂創作。",
-  "shortDescription": "Apps、UI / UX、AI、Machine Learning、知識工具與音樂創作。",
+  "title": "Kain³e（朱璽）｜哲威揚科技共同創辦人暨產品長・個人作品",
+  "description": "朱璽（Kaine Zhu）是哲威揚科技（ZWY TECH）共同創辦人暨產品長（CPO），主要開發地端 AI 產品、協助企業導入 AI。Kain³e 收錄他的應用程式、知識工具與音樂作品。",
+  "openGraphDescription": "哲威揚科技共同創辦人暨產品長朱璽（Kaine Zhu）的地端 AI、應用程式、知識工具與音樂作品。",
+  "shortDescription": "哲威揚科技共同創辦人暨產品長朱璽的個人作品。",
   "themeColor": "#fff7fc",
   "locale": "zh_TW",
   "alternateLocale": "en_US",
@@ -12,7 +12,7 @@
     "zh-Hant",
     "en"
   ],
-  "contentLastModified": "2026-08-26",
+  "contentLastModified": "2026-12-09",
   "brandMark": {
     "path": "/brand/kainnne-mark.png",
     "width": 1229,
@@ -27,7 +27,7 @@
       "朱璽",
       "Kaine"
     ],
-    "jobTitle": "AI Engineer",
+    "jobTitle": "共同創辦人暨產品長（CPO）",
     "knowsAbout": [
       "App Design",
       "UI / UX",
@@ -44,7 +44,14 @@
       "https://music.youtube.com/channel/UCRk-djUeDdJ31-kcfAKKWwQ",
       "https://open.spotify.com/album/7kH1LtAHtDu2H0evbe5Jib",
       "https://music.apple.com/tw/album/everything-before-24/1891561916"
-    ]
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "哲威揚科技",
+      "alternateName": "ZWY TECH",
+      "url": "https://zwy.tw/"
+    },
+    "description": "朱璽（Kaine Zhu）是哲威揚科技（ZWY TECH）共同創辦人暨產品長（CPO），負責地端 AI 產品規劃，協助企業導入 AI 與培訓員工。"
   },
   "brandWordmark": {
     "path": "/brand/kain-cubed-wordmark.png",

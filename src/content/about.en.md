@@ -2,17 +2,14 @@
 
 ## Q: What is your current role?
 
-- Kang Hsuan Educational Publishing Group / Kang Chiao International School
-- AI Engineer
-- Digital Learning Engineer
+- Co-founder and Chief Product Officer (CPO) at ZWY TECH (哲威揚科技).
+- AI Engineer and Digital Learning Engineer at Kang Hsuan Educational Publishing Group / Kang Chiao International School.
 
 ## Q: What are your main responsibilities?
 
-- AI adoption
-- Software design and application development
-- AI training
-- AI project planning and execution
-- Workflow design and improvement
+- At ZWY TECH, I plan on-premises AI products and help companies adopt AI, train staff, and integrate AI agents into their development cycles through Loop Engineering.
+- For AirLock, our on-premises voice reception and entry verification system, I led the system architecture, AI models, and interface design.
+- At Kang Chiao, I plan and run AI projects, develop applications, train staff, and help them improve their workflows.
 
 ## Q: What are your main areas of expertise?
 
