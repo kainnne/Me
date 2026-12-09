@@ -5,14 +5,14 @@
     "title": "ZWY TECH",
     "eyebrow": { "en": "On-premises AI development", "zh": "地端 AI 開發" },
     "description": {
-      "en": "Kaine Zhu is co-founder and Chief Product Officer (CPO) at ZWY TECH, where the team builds on-premises AI systems across software, firmware, and hardware.",
-      "zh": "朱璽是哲威揚科技共同創辦人暨產品長（CPO），團隊整合前後端、韌體與硬體，開發地端 AI 系統。"
+      "en": "An on-premises AI team building across software, firmware, and hardware.",
+      "zh": "以地端 AI 為核心的開發團隊，整合軟體、韌體與硬體。"
     },
     "features": [
-      { "en": "Enterprise AI adoption, hands-on staff training, and follow-up support", "zh": "企業 AI 導入、實作內訓與後續陪跑" },
-      { "en": "Loop Engineering: integrating AI agents into development cycles", "zh": "Loop Engineering：把 AI Agent 放進開發迴圈" },
-      { "en": "Custom hardware and firmware for interactive devices and smart hardware", "zh": "硬體與韌體客製開發，涵蓋互動裝置與智慧硬體" },
-      { "en": "Product artwork and interfaces designed by the team, with AI assistance", "zh": "產品美術與介面由團隊親自設計，AI 輔助製作" }
+      { "en": "Enterprise AI adoption and training", "zh": "企業 AI 導入與內訓" },
+      { "en": "Loop Engineering workflows", "zh": "Loop Engineering 開發流程" },
+      { "en": "Custom hardware and firmware", "zh": "硬體與韌體客製" },
+      { "en": "Product interface and artwork", "zh": "產品介面與美術設計" }
     ],
     "category": "product",
     "tags": [
