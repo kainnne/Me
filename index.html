@@ -214,6 +214,7 @@
     <div id="root"></div>
     <script>
       // Deals the product cards in as they scroll into view, without waiting for the app bundle.
+      // Waiting cards sit 84px low; the 20px margin lets one deal as soon as its real top edge shows.
       window.kainnneDealCards = function () {
         var root = document.documentElement;
         var cards = document.querySelectorAll(".deal-card:not([data-dealt])");
@@ -231,7 +232,7 @@
             card.dataset.dealt = "";
           });
           if (shown.length) firstBatch = false;
-        }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+        }, { rootMargin: "0px 0px 20px 0px", threshold: 0 });
         cards.forEach(function (card) { observer.observe(card); });
       };
       window.kainnneDealCards();
