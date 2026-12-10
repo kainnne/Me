@@ -7,7 +7,9 @@
     "dev": "vite",
     "seo:generate": "node scripts/generate-seo.mjs",
     "seo:check": "node scripts/generate-seo.mjs --check",
-    "build": "npm run zwy:generate && npm run resume:generate && npm run resume:v2:generate && npm run cake:generate && npm run seo:generate && tsc -b && vite build",
+    "fonts:build": "python3 scripts/build-fonts.py",
+    "fonts:check": "node scripts/check-font-chars.mjs",
+    "build": "npm run zwy:generate && npm run resume:generate && npm run resume:v2:generate && npm run cake:generate && npm run seo:generate && npm run fonts:check && tsc -b && vite build && npm run prerender",
     "preview": "vite preview",
     "test:navigation": "node scripts/test-navigation-theme.mjs && node scripts/test-assistant-navigation.mjs",
     "resume:generate": "node scripts/build-resume.mjs",
@@ -16,7 +18,8 @@
     "resume:v2:check": "node scripts/build-resume-v2.mjs --check",
     "cake:generate": "node scripts/build-cake.mjs",
     "cake:check": "node scripts/build-cake.mjs --check",
-    "zwy:generate": "node scripts/build-zwy-links.mjs"
+    "zwy:generate": "node scripts/build-zwy-links.mjs",
+    "prerender": "vite build --ssr src/entry-server.tsx --outDir .ssr-build --emptyOutDir && node scripts/prerender.mjs"
   },
   "dependencies": {
     "@paper-design/shaders-react": "^0.0.72",

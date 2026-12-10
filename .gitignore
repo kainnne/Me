@@ -13,3 +13,5 @@ vite.config.d.ts
 /AGENTS_Intro/
 /Intro.md
 # END KAINNNE PRIVATE AGENT RULES
+/.font-cache/
+/.ssr-build/

@@ -8,18 +8,20 @@ import {
   MonitorDown,
   Music2,
   PanelsTopLeft,
+  UserRound,
   Workflow,
   X,
 } from "lucide-react";
 import { MeshGradient } from "@paper-design/shaders-react";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { marked } from "marked";
 import { useEffect, useLayoutEffect, useReducer, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import aboutEnglishMarkdown from "./content/about.en.md?raw";
-import aboutChineseMarkdown from "./content/about.md?raw";
+import aboutEnglishContent from "./content/about.en.md?qa";
+import aboutChineseContent from "./content/about.md?qa";
 import { projects, type Project, type SiteLanguage } from "./projects";
 import { navigationThemeReducer } from "./navigationTheme";
 import { assistantUrl, initialLanguage } from "./assistantNavigation";
+import type { AboutQaCategory, AboutQaQuestion } from "./content/about-qa";
+import type { CSSProperties } from "react";
 
 const EMAIL = "ryanzhu@kainnne.com";
 const GMAIL = "kaine60649@gmail.com";
@@ -53,48 +55,14 @@ const performancePhotos = [
   { src: "/photos/performance-15.jpg", shape: "wide", position: "54% 48%" },
   { src: "/photos/performance-16.jpg", shape: "square", position: "55% 42%" },
 ];
-type AboutQuestionContent = {
-  question: string;
-  html: string;
-};
-
-type AboutCategoryContent = {
-  title: string;
-  questions: AboutQuestionContent[];
-};
+type AboutQuestionContent = AboutQaQuestion;
+type AboutCategoryContent = AboutQaCategory;
 
 const aboutTitle = "Q&A";
-function parseAboutMarkdown(markdown: string, fallbackTitle: string) {
-  return markdown
-    .replace(/\r\n/g, "\n")
-    .split(/(?=^#\s+)/m)
-    .map((block) => {
-      const lines = block.trim().split("\n");
-      const hasCategoryHeading = lines[0]?.startsWith("# ");
-      const title = hasCategoryHeading ? lines[0].replace(/^#\s+/, "").trim() : fallbackTitle;
-      const content = (hasCategoryHeading ? lines.slice(1) : lines)
-        .join("\n")
-        .replace(/\n---\s*$/, "")
-        .trim();
-      const questions = content
-        .split(/^##\s+/m)
-        .slice(1)
-        .map((section) => {
-          const [question, ...answer] = section.trim().split("\n");
-          const html = (marked.parse(answer.join("\n").trim(), { async: false }) as string)
-            .replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noreferrer"');
-          return { question: question.trim(), html };
-        })
-        .filter(({ question }) => question.length > 0);
-
-      return { title, questions };
-    })
-    .filter(({ questions }) => questions.length > 0);
-}
 
 const personalAboutContent: Record<SiteLanguage, AboutCategoryContent[]> = {
-  en: parseAboutMarkdown(aboutEnglishMarkdown, "About Me"),
-  zh: parseAboutMarkdown(aboutChineseMarkdown, "關於我"),
+  en: aboutEnglishContent,
+  zh: aboutChineseContent,
 };
 
 
@@ -143,7 +111,7 @@ function PerformanceGallery() {
 
 function GeminiPortal({ language }: { language: SiteLanguage }) {
   return (
-    <a id="gemini" className="gemini-entry" href={assistantUrl(language)}>
+    <a id="gemini" className="gemini-entry intro-rise" style={{ "--intro-delay": "760ms" } as CSSProperties} href={assistantUrl(language)}>
       <span className="gemini-entry-wordmark">Get Started</span>
     </a>
   );
@@ -155,8 +123,17 @@ function DreamBackground({ mood }: { mood: "dream" | "dusk" }) {
     ? ["#fffafc", "#ffd8e7", "#f6c8ff", "#cddcff", "#c9fff0", "#ffb7ce", "#ffffff"]
     : ["#160b19", "#3c1733", "#56284c", "#273450", "#21463f", "#742d58"];
 
+  // The prerendered page paints a static CSS version of these colours; the WebGL mesh
+  // fades in over it once it has drawn, so the first paint and the live scene match.
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    let second = 0;
+    const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => setLive(true)); });
+    return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
+  }, []);
+
   return (
-    <div className="dream-background" aria-hidden="true">
+    <div className={`dream-background${live ? " is-live" : ""}`} aria-hidden="true">
       <MeshGradient
         colors={colors}
         distortion={0.82}
@@ -189,7 +166,7 @@ function usePageEffects() {
   return smoothProgress;
 }
 
-function ProjectCard({ project, index, language }: { project: Project; index: number; language: SiteLanguage }) {
+function ProjectCard({ project, language }: { project: Project; language: SiteLanguage }) {
   const Icon = project.id === "lumareader"
     ? MonitorDown
     : project.id === "wikinb"
@@ -202,8 +179,12 @@ function ProjectCard({ project, index, language }: { project: Project; index: nu
             ? Grid2X2
             : project.id === "works"
               ? PanelsTopLeft
-              : Workflow;
+              : project.id === "about"
+                ? UserRound
+                : Workflow;
   const features = project.features.map((feature) => feature[language]);
+  // Pages on this site (About Me, Works) open in place; other products open a new tab.
+  const onSite = project.href?.startsWith("https://kainnne.com/") ?? false;
 
   const handleMove = (event: ReactPointerEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -215,12 +196,9 @@ function ProjectCard({ project, index, language }: { project: Project; index: nu
     <motion.article
       className={`project-card tone-${project.color}`}
       onPointerMove={handleMove}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
       whileHover={{ y: -8, scale: 1.012 }}
       whileTap={{ y: -8, scale: 1.012 }}
-      transition={{ type: "spring", stiffness: 240, damping: 24, delay: index * 0.04 }}
+      transition={{ type: "spring", stiffness: 240, damping: 24 }}
     >
       <div className="project-spotlight" aria-hidden="true" />
 
@@ -260,7 +238,12 @@ function ProjectCard({ project, index, language }: { project: Project; index: nu
 
       <div className="project-card-actions">
         {project.href && (
-          <motion.a href={project.href} target="_blank" rel="noreferrer" whileHover={{ y: -3 }} whileTap={{ y: -3 }}>
+          <motion.a
+            href={project.href}
+            {...(onSite ? {} : { target: "_blank", rel: "noreferrer" })}
+            whileHover={{ y: -3 }}
+            whileTap={{ y: -3 }}
+          >
             <span>Open</span><ArrowUpRight size={16} />
           </motion.a>
         )}
@@ -490,8 +473,8 @@ function AboutSection({
   );
 }
 
-function App() {
-  const isPersonalArchive = /^\/me(?:\/|$)/.test(window.location.pathname);
+function App({ path }: { path?: string }) {
+  const isPersonalArchive = /^\/me(?:\/|$)/.test(path ?? window.location.pathname);
   const [{ menu, mood }, dispatchNavigation] = useReducer(navigationThemeReducer, {
     menu: null,
     mood: "dream",
@@ -501,6 +484,7 @@ function App() {
   const navigationRef = useRef<HTMLElement>(null);
   const closeMenu = () => dispatchNavigation({ type: "close-menu" });
   const [language, setLanguage] = useState<SiteLanguage>(() => {
+    if (typeof window === "undefined") return "zh";
     let saved = null;
     try { saved = window.localStorage.getItem("kainnne-language"); } catch { /* ignore */ }
     return initialLanguage(window.location.search, saved);
@@ -511,6 +495,15 @@ function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.mood = mood;
   }, [mood]);
+
+  useEffect(() => {
+    // A client render (English visitors, dev server) replaced the prerendered page:
+    // show it and deal in the fresh cards. Hydrated pages were already handled inline.
+    const root = document.documentElement;
+    if (root.dataset.prerender === "match") return;
+    root.dataset.prerender = "client";
+    window.kainnneDealCards?.();
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = language === "en" ? "en" : "zh-Hant";
@@ -610,17 +603,22 @@ function App() {
         <section id="top" className="hero section-shell">
           {isPersonalArchive && <PerformanceGallery />}
           <div className="hero-center">
-            {isPersonalArchive && <motion.p
-              className="hero-kicker"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.12 }}
+            <p className="translate-note intro-rise" style={{ "--intro-delay": "0ms" } as CSSProperties}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8M8 3v2M10.5 5c-.6 3.6-2.8 6.4-6.5 8M6 8.5c1 1.8 2.6 3.2 4.6 4" /><path d="m12.5 21 4-9 4 9M14 18h5" /></svg>
+              <span>
+                <span lang="zh-Hant">請不要使用 Google 或其他瀏覽器的網頁翻譯，可能會讓功能失效或文字顯示錯誤。網站右上角有中文 / EN 切換。</span>
+                <span lang="en">Please don’t use Google Translate or other browser translation. It can break features and garble text. Use the 中文 / EN switch at the top right.</span>
+              </span>
+            </p>
+            {isPersonalArchive && <p
+              className="hero-kicker intro-rise"
+              style={{ "--intro-delay": "60ms" } as CSSProperties}
               lang={language === "en" ? "en" : "zh-Hant"}
             >
               {personalIntroduction[language]}
-            </motion.p>}
+            </p>}
             <div className="hero-title-interaction">
-              <motion.h1 className="hero-title" aria-label="Kain³e" initial="hidden" animate="visible" whileHover="hover" whileTap="hover">
+              <motion.h1 className="hero-title" aria-label="Kain³e" whileHover="hover" whileTap="hover">
                 <button
                   className="brand-theme-trigger"
                   type="button"
@@ -630,11 +628,10 @@ function App() {
                 {titleLetters.map((letter, index) => (
                   <motion.span
                     key={`${letter}-${index}`}
-                    className={letter === "n" ? "brand-cubed-n" : undefined}
+                    className={letter === "n" ? "brand-cubed-n intro-letter" : "intro-letter"}
+                    style={{ "--letter-index": index } as CSSProperties}
                     aria-hidden="true"
                     variants={{
-                      hidden: { opacity: 0, y: 34, filter: "blur(12px)" },
-                      visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: 0.05 + index * 0.055, type: "spring", stiffness: 190, damping: 20 } },
                       hover: { y: index % 2 === 0 ? -6 : 4, transition: { type: "spring", stiffness: 260, damping: 17 } },
                     }}
                   >
@@ -646,21 +643,20 @@ function App() {
               </motion.h1>
             </div>
 
-            <motion.p
-              className="hero-tagline"
+            <p
+              className="hero-tagline intro-rise"
               lang={language === "en" ? "en" : "zh-Hant"}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.48 }}
+              style={{ "--intro-delay": "420ms" } as CSSProperties}
             >
               {brandTagline[language]}
-            </motion.p>
+            </p>
 
-            <motion.div className="hero-disciplines" aria-label="Knowledge, AI, Nuance, Narrative, Novelty, Experience" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.58 }}>
+            <div className="hero-disciplines" aria-label="Knowledge, AI, Nuance, Narrative, Novelty, Experience">
               {disciplines.map((discipline, index) => (
                 <span
                   key={discipline}
-                  className="discipline-target"
+                  className="discipline-target intro-pop"
+                  style={{ "--intro-delay": `${520 + index * 45}ms` } as CSSProperties}
                 >
                   <button
                     className={`discipline discipline-${index + 1}`}
@@ -676,16 +672,16 @@ function App() {
                   </button>
                 </span>
               ))}
-            </motion.div>
+            </div>
 
             {!isPersonalArchive && <GeminiPortal language={language} />}
 
             {/* 2026-10-27: social links temporarily hidden on the main site; /me keeps them. */}
-            {isPersonalArchive && <motion.div className="hero-links" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.68 }}>
+            {isPersonalArchive && <div className="hero-links intro-rise" style={{ "--intro-delay": "700ms" } as CSSProperties}>
               <motion.a href="https://github.com/kainnne" target="_blank" rel="noreferrer" whileHover={{ y: -4 }} whileTap={{ y: -4 }}><Code2 size={17} /><span>GitHub</span><ArrowUpRight size={14} /></motion.a>
               <motion.a href={INSTAGRAM} target="_blank" rel="noreferrer" whileHover={{ y: -4 }} whileTap={{ y: -4 }}><InstagramMark /><span>Instagram</span><ArrowUpRight size={14} /></motion.a>
               <motion.a className="music-link" href={YOUTUBE_MUSIC} target="_blank" rel="noreferrer" whileHover={{ y: -4 }} whileTap={{ y: -4 }}><Music2 size={17} /><span>YT Music</span><ArrowUpRight size={14} /></motion.a>
-            </motion.div>}
+            </div>}
           </div>
 
           {isPersonalArchive ? (
@@ -699,9 +695,14 @@ function App() {
 
         <section id="projects" className="projects section-shell" aria-label="Products">
           <div className="project-grid">
-            {projects.map((project, index) => (
-              <div id={`project-${project.id}`} className="project-anchor" key={project.id}>
-                <ProjectCard project={project} index={index} language={language} />
+            {projects.filter((project) => !(isPersonalArchive && project.id === "about")).map((project, index) => (
+              <div
+                id={`project-${project.id}`}
+                className="project-anchor deal-card"
+                key={project.id}
+                style={{ "--deal-index": index } as CSSProperties}
+              >
+                <ProjectCard project={project} language={language} />
               </div>
             ))}
           </div>

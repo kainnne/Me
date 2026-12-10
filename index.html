@@ -10,7 +10,7 @@
     <meta name="author" content="Kaine Zhu（朱璽）" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="description" content="朱璽（Kaine Zhu）是哲威揚科技（ZWY TECH）共同創辦人暨產品長（CPO），主要開發地端 AI 產品、協助企業導入 AI。Kain³e 收錄他的應用程式、知識工具與音樂作品。" />
-    <meta property="og:title" content="Kain³e（朱璽）｜哲威揚科技共同創辦人暨產品長・個人作品" />
+    <meta property="og:title" content="Kain³e｜最前沿的 AI 技術，最細膩的人文藝術團隊。" />
     <meta property="og:description" content="哲威揚科技共同創辦人暨產品長朱璽（Kaine Zhu）的地端 AI、應用程式、知識工具與音樂作品。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kainnne.com/" />
@@ -27,15 +27,15 @@
     <meta name="twitter:image" content="https://kainnne.com/brand/kain-cubed-share.jpg" />
     <meta name="twitter:image:alt" content="Kain³e — Kaine Zhu personal projects" />
     <link rel="canonical" href="https://kainnne.com/" />
-    <link rel="icon" type="image/png" href="https://kainnne.com/brand/kainnne-mark.png" />
-    <link rel="apple-touch-icon" href="https://kainnne.com/brand/kainnne-mark.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <title>Kain³e（朱璽）｜哲威揚科技共同創辦人暨產品長・個人作品</title>
+    <title>Kain³e｜最前沿的 AI 技術，最細膩的人文藝術團隊。</title>
     <!-- GEO:HEAD:END -->
     <link rel="preconnect" href="https://wikinb.kainnne.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&amp;family=DM+Mono:wght@300;400;500&amp;family=Nunito:wght@400;600;700;800&amp;family=Quicksand:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/comfortaa-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/noto-sans-tc-core.woff2" as="font" type="font/woff2" crossorigin />
     <!-- GEO:JSONLD:START -->
     <script type="application/ld+json">
       {
@@ -179,6 +179,13 @@
                 "name": "Aurelodia",
                 "description": "A 3D music exploration game, playable in the browser.",
                 "url": "https://aurelodia.kainnne.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "name": "About Me",
+                "description": "Kaine 的個人頁面：Q&A、演奏照片與社群連結。",
+                "url": "https://kainnne.com/me/"
               }
             ]
           }
@@ -186,9 +193,49 @@
       }
     </script>
     <!-- GEO:JSONLD:END -->
+    <script>
+      // Runs before first paint. The build writes the Chinese page into #root; English
+      // visitors get a client render instead. Cards wait for the deal-in only when motion is allowed.
+      (function () {
+        var root = document.documentElement;
+        var english = false;
+        try {
+          var requested = new URLSearchParams(location.search).get("lang");
+          english = requested === "en" || (requested !== "zh" && requested !== "zh-TW" && localStorage.getItem("kainnne-language") === "en");
+        } catch (error) {}
+        root.dataset.prerender = english ? "mismatch" : "match";
+        if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("deal-ready");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Deals the product cards in as they scroll into view, without waiting for the app bundle.
+      window.kainnneDealCards = function () {
+        var root = document.documentElement;
+        var cards = document.querySelectorAll(".deal-card:not([data-dealt])");
+        if (!root.classList.contains("deal-ready")) return;
+        var firstBatch = true;
+        var observer = new IntersectionObserver(function (entries) {
+          var shown = entries.filter(function (entry) { return entry.isIntersecting; }).map(function (entry) { return entry.target; });
+          shown.sort(function (a, b) {
+            var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+            return ra.top - rb.top || ra.left - rb.left;
+          });
+          shown.forEach(function (card, order) {
+            observer.unobserve(card);
+            card.style.setProperty("--deal-delay", (firstBatch ? 520 : 0) + order * 90 + "ms");
+            card.dataset.dealt = "";
+          });
+          if (shown.length) firstBatch = false;
+        }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+        cards.forEach(function (card) { observer.observe(card); });
+      };
+      window.kainnneDealCards();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

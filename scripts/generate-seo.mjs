@@ -16,7 +16,6 @@ const escapeHtml = (value) => String(value)
   .replaceAll(">", "&gt;");
 
 const absolute = (pathname) => new URL(pathname, metadata.siteUrl).href;
-const iconImageUrl = absolute(metadata.brandMark.path);
 const brandImageUrl = absolute(metadata.brandWordmark.path);
 const shareImageUrl = absolute(metadata.shareImage.path);
 const publicProjects = projects.filter((project) => !project.hidden && project.status === "live" && project.href);
@@ -110,8 +109,8 @@ const head = [
   `<meta name="twitter:image" content="${escapeHtml(shareImageUrl)}" />`,
   `<meta name="twitter:image:alt" content="${escapeHtml(metadata.shareImage.alt)}" />`,
   `<link rel="canonical" href="${escapeHtml(metadata.siteUrl)}" />`,
-  `<link rel="icon" type="image/png" href="${escapeHtml(iconImageUrl)}" />`,
-  `<link rel="apple-touch-icon" href="${escapeHtml(iconImageUrl)}" />`,
+  '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />',
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
   '<link rel="manifest" href="/site.webmanifest" />',
   `<title>${escapeHtml(metadata.title)}</title>`,
 ].map((line) => `    ${line}`).join("\n");

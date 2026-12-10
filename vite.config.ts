@@ -1,10 +1,12 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { aboutQaMarkdown } from "./scripts/about-qa.mjs";
 
 function mirrorPortalAtPersonalRoutes(): Plugin {
   return {
     name: "mirror-portal-at-me",
     enforce: "post",
+    apply: (_, env) => !env.isSsrBuild,
     generateBundle(_, bundle) {
       const indexHtml = bundle["index.html"];
 
@@ -23,7 +25,8 @@ function mirrorPortalAtPersonalRoutes(): Plugin {
   };
 }
 
+// aboutQaMarkdown: the Q&A Markdown is parsed at build time, so `marked` never ships to the browser.
 export default defineConfig({
-  plugins: [react(), mirrorPortalAtPersonalRoutes()],
+  plugins: [aboutQaMarkdown(), react(), mirrorPortalAtPersonalRoutes()],
   base: "/",
 });

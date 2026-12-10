@@ -165,6 +165,27 @@
     "href": "https://aurelodia.kainnne.com/"
   },
   {
+    "id": "about",
+    "number": "07",
+    "title": "About Me",
+    "eyebrow": "PROFILE · Q&A · PERFORMANCE",
+    "description": {
+      "en": "Kaine's personal page: Q&A, performance photos and links.",
+      "zh": "Kaine 的個人頁面：Q&A、演奏照片與社群連結。"
+    },
+    "features": [
+      { "en": "Personal Q&A in 7 categories", "zh": "個人 Q&A（7 類）" },
+      { "en": "Performance and concert photos", "zh": "演奏與音樂會照片" },
+      { "en": "GitHub, Instagram, YT Music", "zh": "GitHub、Instagram、YT Music" },
+      { "en": "Kain³e AI entry", "zh": "Kain³e AI 入口" }
+    ],
+    "category": "product",
+    "tags": ["Profile", "Q&A", "Music"],
+    "color": "rose",
+    "status": "live",
+    "href": "https://kainnne.com/me/"
+  },
+  {
     "id": "ai-tools",
     "number": "05",
     "title": "AI TOOLS",

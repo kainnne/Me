@@ -1,0 +1,228 @@
+/*
+ * First paint and entrance motion.
+ * Everything here runs from the prerendered HTML, before the app bundle arrives:
+ * the static background stands in for the WebGL mesh, the wordmark letters settle,
+ * and the product cards are dealt in as they reach the viewport.
+ * Motion only moves, tilts and fades. No blur, glow or trails.
+ */
+
+/* Static stand-in for the MeshGradient, same palette, painted with the first frame. */
+.dream-background {
+  background:
+    radial-gradient(58% 46% at 14% 16%, #ffd8e7 0%, rgba(255, 216, 231, 0) 72%),
+    radial-gradient(52% 44% at 86% 12%, #f6c8ff 0%, rgba(246, 200, 255, 0) 70%),
+    radial-gradient(56% 50% at 84% 70%, #cddcff 0%, rgba(205, 220, 255, 0) 72%),
+    radial-gradient(54% 48% at 12% 80%, #c9fff0 0%, rgba(201, 255, 240, 0) 70%),
+    radial-gradient(40% 36% at 52% 46%, rgba(255, 183, 206, 0.55) 0%, rgba(255, 183, 206, 0) 72%),
+    var(--paper);
+}
+
+:root[data-mood="dusk"] .dream-background {
+  background:
+    radial-gradient(58% 46% at 14% 16%, #3c1733 0%, rgba(60, 23, 51, 0) 72%),
+    radial-gradient(52% 44% at 86% 12%, #56284c 0%, rgba(86, 40, 76, 0) 70%),
+    radial-gradient(56% 50% at 84% 70%, #273450 0%, rgba(39, 52, 80, 0) 72%),
+    radial-gradient(54% 48% at 12% 80%, #21463f 0%, rgba(33, 70, 63, 0) 70%),
+    radial-gradient(40% 36% at 52% 46%, rgba(116, 45, 88, 0.55) 0%, rgba(116, 45, 88, 0) 72%),
+    var(--paper);
+}
+
+.dream-background > div:first-child {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.dream-background.is-live > div:first-child {
+  opacity: 1;
+}
+
+/* Each letter paints its own gradient. The h1's text-clipped gradient sits at the
+   letters' resting positions and would show as a ghost while they move, so drop it. */
+.hero-title {
+  background: none;
+}
+
+/* Wordmark: each letter rises and settles with a small counter-tilt. */
+@keyframes intro-letter {
+  0% {
+    opacity: 0;
+    transform: translateY(0.42em) rotate(-8deg) scale(0.9);
+  }
+  45% {
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(-0.06em) rotate(2deg) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro-letter {
+  transform-origin: 50% 85%;
+  animation: intro-letter 820ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(60ms + var(--letter-index, 0) * 62ms);
+}
+
+/* Tagline, Get Started, /me links. */
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro-rise {
+  animation: intro-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 0ms) backwards;
+}
+
+/* Containers of glass elements: move the box, fade the glass itself, so the
+   backdrop blur is never cut off by a translucent ancestor mid-animation. */
+@keyframes intro-shift {
+  from { transform: translateY(16px); }
+  to { transform: none; }
+}
+
+@keyframes intro-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-links.intro-rise {
+  animation-name: intro-shift;
+}
+
+.hero-links.intro-rise > a {
+  animation: intro-fade 520ms ease-out var(--intro-delay, 0ms) backwards;
+}
+
+/* Discipline chips pop in one after another. */
+@keyframes intro-pop {
+  0% { transform: translateY(12px) scale(0.84); }
+  60% { transform: translateY(-2px) scale(1.04); }
+  100% { transform: none; }
+}
+
+.intro-pop {
+  animation: intro-pop 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 0ms) backwards;
+}
+
+.intro-pop > .discipline {
+  animation: intro-fade 320ms ease-out var(--intro-delay, 0ms) backwards;
+}
+
+/* Product cards: dealt in from below, alternating tilt, settling past level. */
+.deal-card {
+  --deal-tilt: -2.6deg;
+  transform-origin: 50% 100%;
+}
+
+.deal-card:nth-child(even) {
+  --deal-tilt: 2.6deg;
+}
+
+@keyframes deal-in {
+  0% {
+    transform: translateY(84px) rotate(var(--deal-tilt)) scale(0.93);
+  }
+  64% {
+    transform: translateY(-7px) rotate(calc(var(--deal-tilt) * -0.14)) scale(1.004);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+:root.deal-ready .deal-card:not([data-dealt]) {
+  transform: translateY(84px) rotate(var(--deal-tilt)) scale(0.93);
+}
+
+:root.deal-ready .deal-card:not([data-dealt]) > .project-card {
+  opacity: 0;
+}
+
+:root.deal-ready .deal-card[data-dealt] {
+  animation: deal-in 860ms cubic-bezier(0.2, 0.9, 0.24, 1) var(--deal-delay, 0ms) backwards;
+}
+
+:root.deal-ready .deal-card[data-dealt] > .project-card {
+  animation: intro-fade 460ms ease-out var(--deal-delay, 0ms) backwards;
+}
+
+/* English visitors get a client render; keep the Chinese prerender out of sight until then. */
+:root[data-prerender="mismatch"] #root {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-letter,
+  .intro-rise,
+  .intro-rise > a,
+  .intro-pop,
+  .intro-pop > .discipline,
+  .deal-card,
+  .deal-card > .project-card {
+    animation: none !important;
+  }
+
+  .dream-background > div:first-child {
+    transition: none;
+  }
+}
+
+/* Browser translation rewrites the page and breaks the controls; say so above the wordmark,
+   in both languages, as on the KCIS tools site. */
+.translate-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  width: min(560px, calc(100vw - 40px));
+  margin: 0 0 clamp(18px, 3vh, 28px);
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 1.1rem;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.translate-note svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  fill: none;
+  stroke: var(--sakura-deep);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.translate-note > span > span {
+  display: block;
+}
+
+.translate-note > span > span[lang="en"] {
+  margin-top: 0.15rem;
+  font-family: "Nunito", sans-serif;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .translate-note {
+    font-size: 0.72rem;
+    padding: 0.6rem 0.85rem;
+  }
+}
