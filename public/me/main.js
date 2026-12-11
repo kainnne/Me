@@ -757,7 +757,7 @@ aiFab.addEventListener("click", async () => {
   const css = document.createElement("link");
   try {
     css.rel = "stylesheet";
-    css.href = "assistant/kaine-ai.css?v=4";
+    css.href = "assistant/kaine-ai.css?v=5";
     const styled = new Promise((resolve, reject) => { css.onload = resolve; css.onerror = reject; });
     document.head.append(css);
     const [mod] = await Promise.all([import("./assistant/kaine-ai.js?v=2"), styled]);
