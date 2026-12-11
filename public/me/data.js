@@ -1,6 +1,6 @@
 /* 朱璽 Kaine Zhu 作品集：資料（第四輪第二版，2026-11-18）
   - 首頁上方輪播寫在 index.html。下方作品字卡由 WORKS 產生，順序＝畫面順序（兩張一組）。
-  - 每件作品：ai＝true 標「AI 協作」、false 標「非 AI」。type＝類型（眉標）、title＝作品名、ways＝製作手法（條列）、tone＝色調、icon＝圖示。
+  - 每件作品：ai＝是否用到 AI（字卡不顯示）。type＝類型（眉標）、title＝作品名、ways＝製作手法（條列）、tone＝色調、icon＝圖示。
     open＝字卡上的外部連結（Open 按鈕）。detail＝點 Details 後展開的內容：facts、media、videos／vnVideo、track、links、fold。
   - 視覺小說的作品名稱不出現在網站與影片上（Kaine 2026-11-18 指定）。
   - 拿掉（Kaine 2026-11-18 指定）：四首 AI 協作新歌、MV、〈高雄到桃園〉〈朱璽的精華〉、《從巴黎到臺灣》、哲威揚官網草稿與 v7、所有年份。
@@ -25,11 +25,13 @@ window.SITE = {
 
   // main: true 的作品放在 01 Main Projects（兩張大卡），其餘在 03 Works。
   // 大卡另用 cover（封面圖）、sub（一句說明）。不放數字格（Kaine 2026-12-11：曲目數、語言數不重要）。
-  // 字卡只標「非 AI」；AI 協作的作品不加標籤（Kaine 2026-12-11）。
+  // 字卡不標 AI／非 AI（Kaine 2026-12-11）。
   WORKS: [
     {
       id: "aurelodia", main: true, ai: true, type: "3D 音樂探索遊戲", title: "Aurelodia", tone: "lilac", icon: "game",
-      cover: { src: "assets/aurelodia/sunset-islands.jpg", w: 1280, h: 640, alt: "Aurelodia 日落天空下的島嶼" },
+      // 封面用 aurelodia.kainnne.com/download 最大那格的短片（穿過金環飛向島嶼）
+      cover: { src: "assets/aurelodia/flight.webp", w: 1280, h: 720, alt: "穿過金環，飛向有圓形劇場的島嶼" },
+      coverVideo: "assets/aurelodia/flight.mp4",
       sub: "每首曲目是一座島，建築、光線和天空跟著曲目的節拍、和聲與段落變化。",
       ways: ["Three.js 3D 場景", "音樂分析驅動場景", "走、跑、飛行", "桌機與手機"],
       open: "https://aurelodia.kainnne.com/", openLabel: "Play",

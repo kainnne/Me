@@ -318,8 +318,8 @@ roleClose.addEventListener("click", () => closeRole());
 const isCJK = (t) => /[㐀-鿿]/.test(t);
 const number = (n) => String(n + 1).padStart(2, "0");
 function cardHTML(w, n) {
-  // 只標「非 AI」；AI 協作的作品不加標籤（Kaine 2026-12-11）。
-  const head = `<div class="card__head"><span class="num">${number(n)}</span><span class="icon-tile">${icon(w.icon)}</span>${w.ai ? "<span></span>" : '<span class="badge badge--hand">非 AI</span>'}</div>`;
+  // 不標 AI／非 AI（Kaine 2026-12-11）。
+  const head = `<div class="card__head"><span class="num">${number(n)}</span><span class="icon-tile">${icon(w.icon)}</span><span></span></div>`;
   const title = `<p class="card__type">${esc(w.type)}</p><h3 class="card__title${isCJK(w.title) ? " is-cjk" : ""}">${esc(w.title)}</h3>`;
   const features = `<ol class="feature-list">${w.ways.map((x, k) => `<li><span>${number(k)}</span>${esc(x)}</li>`).join("")}</ol>`;
   const actions = `<div class="actions"${!w.open ? ' style="grid-template-columns:1fr"' : ""}>
@@ -343,14 +343,17 @@ function cardHTML(w, n) {
   </article>`;
   const { src, alt, w: width, h: height } = w.cover;
   return `<article class="main-card glass ix tone-${w.tone}${n === 0 ? " is-active" : ""}" ${attrs} aria-roledescription="投影片" aria-label="${n + 1} / ${S.WORKS.filter((x) => x.main).length}：${esc(w.title)}">
-    ${spot}<figure class="main-card__media"><img src="${esc(src)}" alt="${esc(alt)}" width="${width}" height="${height}"
-      loading="${n === 0 ? "eager" : "lazy"}"${n === 0 ? ' fetchpriority="high"' : ""} decoding="async"></figure>
+    ${spot}<figure class="main-card__media">${w.coverVideo
+      ? `<video src="${esc(w.coverVideo)}" poster="${esc(src)}" width="${width}" height="${height}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(alt)}"></video>`
+      : `<img src="${esc(src)}" alt="${esc(alt)}" width="${width}" height="${height}" loading="${n === 0 ? "eager" : "lazy"}"${n === 0 ? ' fetchpriority="high"' : ""} decoding="async">`}</figure>
     <div class="main-card__body">${head}${title}<p class="main-card__sub">${esc(w.sub)}</p>
       ${features}${actions}
     </div>
   </article>`;
 }
 $("#reel").innerHTML = S.WORKS.filter((w) => w.main).map(cardHTML).join("");
+// 減少動態時封面影片停在第一格（poster）
+if (reduce) $$("#reel video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
 $("#grid").innerHTML = S.WORKS.filter((w) => !w.main).map(cardHTML).join("");
 const cards = $$(".main-card, .project-card");
 $$(".wide-card").forEach((c) => {
@@ -747,17 +750,17 @@ window.kainnneAiContext = () => {
 const aiFab = $("#aiFab"), aiNotice = $("#aiNotice");
 let aiPanel = null;
 aiFab.addEventListener("click", async () => {
-  if (aiPanel) return aiPanel.open();
+  if (aiPanel) return aiPanel.toggle();
   if (aiFab.hasAttribute("aria-busy")) return;
   aiFab.setAttribute("aria-busy", "true");
   aiNotice.hidden = true;
   const css = document.createElement("link");
   try {
     css.rel = "stylesheet";
-    css.href = "assistant/kainnne-ai.css?v=1";
+    css.href = "assistant/kaine-ai.css?v=1";
     const styled = new Promise((resolve, reject) => { css.onload = resolve; css.onerror = reject; });
     document.head.append(css);
-    const [mod] = await Promise.all([import("./assistant/kainnne-ai.js?v=1"), styled]);
+    const [mod] = await Promise.all([import("./assistant/kaine-ai.js?v=1"), styled]);
     aiPanel = mod.mount(aiFab);
     aiPanel.open();
   } catch {

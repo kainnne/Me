@@ -7,7 +7,6 @@ import {
   Mail,
   MonitorDown,
   Music2,
-  PanelsTopLeft,
   UserRound,
   Workflow,
   X,
@@ -177,13 +176,11 @@ function ProjectCard({ project, language }: { project: Project; language: SiteLa
           ? BookOpenText
           : project.id === "development" || project.id === "ai-tools"
             ? Grid2X2
-            : project.id === "works"
-              ? PanelsTopLeft
-              : project.id === "about"
-                ? UserRound
-                : Workflow;
+            : project.id === "about"
+              ? UserRound
+              : Workflow;
   const features = project.features.map((feature) => feature[language]);
-  // Pages on this site (About Me, Works) open in place; other products open a new tab.
+  // Pages on this site (About Me) open in place; other products open a new tab.
   const onSite = project.href?.startsWith("https://kainnne.com/") ?? false;
 
   const handleMove = (event: ReactPointerEvent<HTMLElement>) => {

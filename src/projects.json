@@ -52,28 +52,6 @@
     "logo": { "light": "/brand/bot-ww.png", "dark": "/brand/bot-ww.png" }
   },
   {
-    "id": "works",
-    "number": "06",
-    "title": "Works",
-    "eyebrow": "FRONTEND · MOTION · PORTFOLIO",
-    "description": {
-      "en": "Front-end showcase of games, videos, graphic design and music.",
-      "zh": "前端互動展示頁，收錄遊戲、影片、平面設計與音樂作品。"
-    },
-    "features": [
-      { "en": "01–04 section switcher", "zh": "01–04 分區切換" },
-      { "en": "Responsive layout with touch feedback", "zh": "響應式版面與觸控回饋" },
-      { "en": "Visual novel promo film", "zh": "視覺小說宣傳片" },
-      { "en": "Design concepts and tool list", "zh": "設計概念與工具清單" }
-    ],
-    "category": "product",
-    "tags": ["Frontend", "Motion", "Portfolio"],
-    "color": "peach",
-    "featured": true,
-    "status": "live",
-    "href": "https://kainnne.com/me/#/works"
-  },
-  {
     "id": "lumareader",
     "number": "01",
     "title": "LumaReader",
