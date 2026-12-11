@@ -34,8 +34,8 @@
     "title": "Chat Bot",
     "eyebrow": { "en": "Chat bots for group chats", "zh": "群組聊天機器人" },
     "description": {
-      "en": "Chat bots for LINE, Discord and Telegram groups, with custom characters and personality.",
-      "zh": "放進 LINE、Discord、Telegram 群組的聊天機器人，角色和個性都能客製。"
+      "en": "Chat bots for LINE, Discord and Telegram groups",
+      "zh": "放進 LINE、Discord、Telegram 群組的聊天機器人"
     },
     "features": [
       { "en": "Several character bots", "zh": "多款角色 Bot" },
