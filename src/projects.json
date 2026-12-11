@@ -34,8 +34,8 @@
     "title": "Chat Bot",
     "eyebrow": { "en": "Chat bots for group chats", "zh": "群組聊天機器人" },
     "description": {
-      "en": "Chat bots for LINE, Discord and Telegram groups",
-      "zh": "放進 LINE、Discord、Telegram 群組的聊天機器人"
+      "en": "Chat bots for LINE, Discord, Telegram and Slack groups",
+      "zh": "放進 LINE、Discord、Telegram、Slack 群組的聊天機器人"
     },
     "features": [
       { "en": "Several character bots", "zh": "多款角色 Bot" },
@@ -44,7 +44,7 @@
       { "en": "Business and on-premises setup", "zh": "企業與地端導入" }
     ],
     "category": "product",
-    "tags": ["LINE", "Discord", "Telegram", { "en": "Chat Bot", "zh": "Chat Bot" }],
+    "tags": ["LINE", "Discord", "Telegram", "Slack", { "en": "Chat Bot", "zh": "Chat Bot" }],
     "color": "rose",
     "featured": true,
     "status": "live",
