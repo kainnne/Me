@@ -31,20 +31,20 @@
   {
     "id": "bot",
     "number": "01",
-    "title": "反霸凌 AI",
-    "eyebrow": { "en": "Group chat characters", "zh": "群組聊天角色" },
+    "title": "AI Bot",
+    "eyebrow": { "en": "AI for group chats", "zh": "放進群組的 AI 角色" },
     "description": {
-      "en": "Three characters for LINE, Discord and Telegram groups that soften harsh messages, calm conflicts, look things up and summarize chats.",
-      "zh": "放進 LINE、Discord、Telegram 群組的三個角色，會翻譯難聽話、緩和衝突，也能查資料和整理對話。"
+      "en": "AI characters that join LINE, Discord and Telegram groups. The first one is Anti-bullying AI, and each bot can be tuned to fit your team.",
+      "zh": "放進 LINE、Discord、Telegram 群組的 AI 角色。第一個是反霸凌 AI，每個 bot 都能依團隊需求調整。"
     },
     "features": [
-      { "en": "Translator, Monitor and Enforcer", "zh": "翻譯機、監察機、制裁機" },
-      { "en": "Web lookups and image reading", "zh": "查資料與看圖片" },
-      { "en": "Chat summaries", "zh": "整理對話重點" },
+      { "en": "Anti-bullying AI with three characters", "zh": "反霸凌 AI：翻譯機、監察機、制裁機" },
+      { "en": "Web lookups, images and chat summaries", "zh": "查資料、看圖片、整理對話" },
+      { "en": "Custom characters and tone", "zh": "客製角色與說話方式" },
       { "en": "Business and on-premises setup", "zh": "企業與地端導入" }
     ],
     "category": "product",
-    "tags": ["LINE", "Discord", "Telegram", { "en": "Group moderation", "zh": "群組管理" }],
+    "tags": ["LINE", "Discord", "Telegram", { "en": "AI Bot", "zh": "AI Bot" }],
     "color": "rose",
     "featured": true,
     "status": "live",
