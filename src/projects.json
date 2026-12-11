@@ -34,11 +34,11 @@
     "title": "Chat Bot",
     "eyebrow": { "en": "Chat bots for group chats", "zh": "群組聊天機器人" },
     "description": {
-      "en": "Chat bots for LINE, Discord and Telegram groups, with custom characters and personality. The first one is Three Bots Against Bullying.",
-      "zh": "放進 LINE、Discord、Telegram 群組的聊天機器人，角色和個性都能客製。目前推出「三機一體，抑止霸凌」。"
+      "en": "Chat bots for LINE, Discord and Telegram groups, with custom characters and personality.",
+      "zh": "放進 LINE、Discord、Telegram 群組的聊天機器人，角色和個性都能客製。"
     },
     "features": [
-      { "en": "Three bots that calm down group bullying", "zh": "三機一體，抑止霸凌" },
+      { "en": "Several character bots", "zh": "多款角色 Bot" },
       { "en": "Lookups, images and chat summaries", "zh": "查資料、看圖片、整理對話" },
       { "en": "Custom characters and personality", "zh": "客製角色與個性" },
       { "en": "Business and on-premises setup", "zh": "企業與地端導入" }
