@@ -75,4 +75,22 @@
 .kai-form textarea:focus { outline: 2px solid #b23b6e; outline-offset: 0; }
 .kai-send { border: 0; border-radius: 999px; padding: 9px 16px; font-weight: 700; color: #fff; background: linear-gradient(180deg, #c04a7c, #8f2b59); cursor: pointer; }
 .kai-send:disabled { opacity: .45; cursor: default; }
-@media (max-width: 560px) { .kai-panel { right: max(14px, env(safe-area-inset-right)); bottom: calc(max(20px, calc(env(safe-area-inset-bottom) + 12px)) + 82px); height: min(520px, calc(100svh - 170px)); } .kai-mascot { width: 66px; top: -34px; } .kai-head { padding-left: 86px; } }
+/* 手機：從底部升起的整頁面板，高度跟著鍵盤變（--kai-top、--kai-h 由 JS 依 visualViewport 設定） */
+@media (max-width: 560px) {
+  .kai-panel {
+    left: 0; right: 0; bottom: auto; width: 100%;
+    top: calc(var(--kai-top, 0px) + 46px); height: calc(var(--kai-h, 100dvh) - 46px);
+    border-radius: 24px 24px 0 0; border-bottom: 0;
+    transform: translateY(24px); transform-origin: bottom center;
+    box-shadow: 0 -20px 60px -20px rgba(80, 30, 60, .45);
+  }
+  .kai-panel.open { transform: none; }
+  .kai-mascot { width: 62px; top: -32px; left: 14px; }
+  .kai-head { padding-left: 84px; min-height: 58px; }
+  .kai-form { border-radius: 0; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .kai-form textarea { font-size: 16px; }
+  .kai-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .kai-chip { flex: none; }
+  html.kai-lock, html.kai-lock body { overflow: hidden; overscroll-behavior: none; }
+  html.kai-lock .kai-launch { opacity: 0; pointer-events: none; }
+}

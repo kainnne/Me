@@ -1,5 +1,5 @@
-// Kain³e AI（右下角）：kainnne.com/me 版本。範本是 bot.kainnne.com 的 site/js/kaine-ai.js（統一樣式規格見中央規則）。
-// 和範本的差別只有：素材路徑跟著這支檔案走、開場白與建議問題換成作品集、頁面內容優先用 window.kainnneAiContext()（正在看的那一區）。
+// Kain³e AI（右下角）：kainnne.com/me 版本。範本是 bot.kainnne.com 的 site/js/kaine-ai.js，規格在該專案 docs/Kaine-AI-樣式規格.md。
+// 和範本的差別只有：素材路徑跟著這支檔案走、開場白與建議問題換成作品集、頁面內容優先用 window.kainnneAiContext()（正在看的那一區）、失敗時改成寫信。範本更新時重新複製再套這幾處。
 // 外觀用監察機當吉祥物，但回答由 Kain³e AI 負責，不扮演監察機。
 const ENDPOINT = "https://kainnne-gemini.chaos60649.workers.dev/api/guest-ai/chat";
 const STORE = "me-kainnne-ai.v1";
@@ -162,17 +162,34 @@ export function mount(launch) {
   }
 
   form.addEventListener("submit", e => { e.preventDefault(); if (busy) busy.abort(); else ask(input.value); });
+  input.addEventListener("focus", () => setTimeout(fit, 60));
   input.addEventListener("input", () => { send.disabled = !busy && !input.value.trim(); input.style.height = ""; input.style.height = Math.min(input.scrollHeight, 120) + "px"; });
   input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); form.requestSubmit(); } });
   fresh.addEventListener("click", () => { if (busy) busy.abort(); turns = []; save(); render(); input.focus(); });
 
+  // 手機：面板改成貼齊「看得到的那塊畫面」（visualViewport）。鍵盤打開時畫面變矮，面板跟著變矮，
+  // 輸入框永遠在鍵盤正上方，不會被推出畫面或整頁亂跳。
+  const phone = matchMedia("(max-width: 560px)");
+  const vv = window.visualViewport;
+  const fit = () => {
+    if (!phone.matches || panel.hidden) return;
+    const h = vv ? vv.height : innerHeight, top = vv ? vv.offsetTop : 0;
+    panel.style.setProperty("--kai-top", top + "px");
+    panel.style.setProperty("--kai-h", h + "px");
+    log.scrollTop = log.scrollHeight;
+  };
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  addEventListener("resize", fit);
+  const lock = on => document.documentElement.classList.toggle("kai-lock", on && phone.matches);
+
   function setOpen(open) {
     launch.setAttribute("aria-expanded", open);
-    if (open) { panel.hidden = false; mood("is-happy"); drawMark(); requestAnimationFrame(() => panel.classList.add("open")); input.focus({ preventScroll: true }); log.scrollTop = log.scrollHeight; }
+    lock(open);
+    if (open) { panel.hidden = false; fit(); mood("is-happy"); drawMark(); requestAnimationFrame(() => panel.classList.add("open")); if (!phone.matches) input.focus({ preventScroll: true }); log.scrollTop = log.scrollHeight; }
     else { panel.classList.remove("open"); setTimeout(() => { if (launch.getAttribute("aria-expanded") === "false") panel.hidden = true; }, 280); }
   }
   close.addEventListener("click", () => { setOpen(false); launch.focus(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); launch.focus(); } });
   render();
-  return { toggle: () => setOpen(panel.hidden), open: () => setOpen(true) };
+  return { toggle: () => setOpen(panel.hidden) };
 }

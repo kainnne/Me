@@ -593,7 +593,7 @@ html {
   color: var(--sakura-deep);
 }
 
-/* ===== 右下角 Kain³e AI：和 bot.kainnne.com 同一款（中央規則的統一樣式） ===== */
+/* ===== 右下角 Kain³e AI：和 bot.kainnne.com 同一款，只有圓形頭像（規格：反霸凌AI_Claude版/docs/Kaine-AI-樣式規格.md） ===== */
 .kai-launch {
   position: fixed;
   z-index: 150;
@@ -601,8 +601,7 @@ html {
   bottom: max(32px, calc(env(safe-area-inset-bottom) + 20px));
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 20px 7px 7px;
+  padding: 5px;
   border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.96);
@@ -617,8 +616,8 @@ html {
 }
 
 .kai-face {
-  width: 52px;
-  height: 52px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   background: linear-gradient(160deg, #fde8ef, #f9d3e0);
   display: grid;
@@ -627,15 +626,10 @@ html {
 }
 
 .kai-face img {
-  width: 42px;
+  width: 50px;
   height: auto;
-  margin-top: 9px;
+  margin-top: 11px;
   animation: kai-peek 5s var(--ease) infinite;
-}
-
-img.kai-name {
-  width: auto;
-  height: 21px;
 }
 
 @keyframes kai-peek {
@@ -881,20 +875,18 @@ img.kai-name {
     width: auto;
   }
 
-  /* 手機上 Kain³e AI 只留 58px 的圓形頭像 */
   .kai-launch {
-    right: 16px;
-    bottom: 20px;
-    padding: 3px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
   }
 
   .kai-face {
-    width: 52px;
-    height: 52px;
+    width: 58px;
+    height: 58px;
   }
 
-  img.kai-name {
-    display: none;
+  .kai-face img {
+    width: 46px;
   }
 }
 

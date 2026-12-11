@@ -757,12 +757,12 @@ aiFab.addEventListener("click", async () => {
   const css = document.createElement("link");
   try {
     css.rel = "stylesheet";
-    css.href = "assistant/kaine-ai.css?v=1";
+    css.href = "assistant/kaine-ai.css?v=2";
     const styled = new Promise((resolve, reject) => { css.onload = resolve; css.onerror = reject; });
     document.head.append(css);
-    const [mod] = await Promise.all([import("./assistant/kaine-ai.js?v=1"), styled]);
+    const [mod] = await Promise.all([import("./assistant/kaine-ai.js?v=2"), styled]);
     aiPanel = mod.mount(aiFab);
-    aiPanel.open();
+    aiPanel.toggle();
   } catch {
     css.remove();
     aiNotice.textContent = "無法開啟 Kain³e AI，請再點一次。";
