@@ -72,7 +72,8 @@
 .kai-row.me p { background: #b23b6e; color: #fff; border-top-right-radius: 6px; }
 .kai-wait { color: #74606d; }
 .kai-link { align-self: flex-start; margin-left: 33px; font-size: 14px; font-weight: 700; }
-.kai-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; }
+/* 建議問題：桌機一行一題、全部靠左對齊（不要兩兩換行造成右緣參差）；手機見下方，改成橫向一排左右滑 */
+.kai-chips { display: grid; justify-items: start; gap: 6px; padding: 0 12px 10px; }
 .kai-chip { border: 1px solid rgba(178, 59, 110, .22); background: #fff; color: #8f2b59; border-radius: 14px; padding: 6px 11px; font-size: 13.5px; cursor: pointer; text-align: left; }
 .kai-chip:hover { background: #fdf0f4; }
 .kai-form { border-radius: 0 0 26px 26px; display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px 12px; border-top: 1px solid rgba(60, 30, 55, .08); background: #fff; }
@@ -94,8 +95,10 @@
   .kai-head { padding-left: 84px; min-height: 58px; }
   .kai-form { border-radius: 0; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
   .kai-form textarea { font-size: 16px; }
-  .kai-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .kai-chip { flex: none; }
+  .kai-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-left: 12px; padding-right: 32px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .kai-chips::-webkit-scrollbar { display: none; }
+  .kai-chip { flex: none; scroll-snap-align: start; }
   html.kai-lock, html.kai-lock body { overflow: hidden; overscroll-behavior: none; }
   html.kai-lock .kai-launch { opacity: 0; pointer-events: none; }
 }
