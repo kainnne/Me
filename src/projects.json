@@ -34,11 +34,11 @@
     "title": "Works",
     "eyebrow": "FRONTEND · MOTION · PORTFOLIO",
     "description": {
-      "en": "Front-end showcase page with video and graphic design works.",
-      "zh": "前端互動展示頁，收錄影片與平面設計作品。"
+      "en": "Front-end showcase of games, videos, graphic design and music.",
+      "zh": "前端互動展示頁，收錄遊戲、影片、平面設計與音樂作品。"
     },
     "features": [
-      { "en": "Carousel and motion interactions", "zh": "輪播與動態互動" },
+      { "en": "01–04 section switcher", "zh": "01–04 分區切換" },
       { "en": "Responsive layout with touch feedback", "zh": "響應式版面與觸控回饋" },
       { "en": "Visual novel promo film", "zh": "視覺小說宣傳片" },
       { "en": "Design concepts and tool list", "zh": "設計概念與工具清單" }
@@ -48,7 +48,7 @@
     "color": "peach",
     "featured": true,
     "status": "live",
-    "href": "https://kainnne.com/works/"
+    "href": "https://kainnne.com/me/#/works"
   },
   {
     "id": "lumareader",
@@ -168,19 +168,19 @@
     "id": "about",
     "number": "07",
     "title": "About Me",
-    "eyebrow": "PROFILE · Q&A · PERFORMANCE",
+    "eyebrow": "PROFILE · WORKS · MUSIC",
     "description": {
-      "en": "Kaine's personal page: Q&A, performance photos and links.",
-      "zh": "Kaine 的個人頁面：Q&A、演奏照片與社群連結。"
+      "en": "Kaine's personal page: roles, works, music and Kain³e AI.",
+      "zh": "Kaine 的個人頁面：頭銜、作品、音樂履歷與 Kain³e AI。"
     },
     "features": [
-      { "en": "Personal Q&A in 7 categories", "zh": "個人 Q&A（7 類）" },
-      { "en": "Performance and concert photos", "zh": "演奏與音樂會照片" },
-      { "en": "GitHub, Instagram, YT Music", "zh": "GitHub、Instagram、YT Music" },
-      { "en": "Kain³e AI entry", "zh": "Kain³e AI 入口" }
+      { "en": "Roles and experience", "zh": "頭銜與經歷" },
+      { "en": "Main projects: Aurelodia, visual novel", "zh": "主要作品：Aurelodia、視覺小說" },
+      { "en": "Concerts and performance photos", "zh": "音樂會與演出照片" },
+      { "en": "Chat with Kain³e AI", "zh": "Kain³e AI 對話" }
     ],
     "category": "product",
-    "tags": ["Profile", "Q&A", "Music"],
+    "tags": ["Profile", "Works", "Music"],
     "color": "rose",
     "status": "live",
     "href": "https://kainnne.com/me/"

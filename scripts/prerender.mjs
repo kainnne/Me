@@ -9,7 +9,6 @@ const { render } = await import(ssrEntry);
 
 const routes = [
   { path: "/", files: ["dist/index.html"] },
-  { path: "/me/", files: ["dist/me/index.html", "dist/me/me/index.html"] },
 ];
 
 for (const route of routes) {

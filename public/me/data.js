@@ -23,7 +23,54 @@ window.SITE = {
     { id: "loop", src: "assets/video/zwy-loop-engineering-short-web.mp4", poster: "assets/video/zwy-short-poster.jpg", w: 1080, h: 1920, title: "1 分鐘了解 Loop Engineering", len: "1:03" },
   ],
 
+  // main: true 的作品放在 01 Main Projects（兩張大卡），其餘在 03 Works。
+  // 大卡另用 cover（封面圖）、sub（一句說明）。不放數字格（Kaine 2026-12-11：曲目數、語言數不重要）。
+  // 字卡只標「非 AI」；AI 協作的作品不加標籤（Kaine 2026-12-11）。
   WORKS: [
+    {
+      id: "aurelodia", main: true, ai: true, type: "3D 音樂探索遊戲", title: "Aurelodia", tone: "lilac", icon: "game",
+      cover: { src: "assets/aurelodia/sunset-islands.jpg", w: 1280, h: 640, alt: "Aurelodia 日落天空下的島嶼" },
+      sub: "每首曲目是一座島，建築、光線和天空跟著曲目的節拍、和聲與段落變化。",
+      ways: ["Three.js 3D 場景", "音樂分析驅動場景", "走、跑、飛行", "桌機與手機"],
+      open: "https://aurelodia.kainnne.com/", openLabel: "Play",
+      detail: {
+        facts: [["網頁版", "7 首曲目，桌機與手機都能玩"], ["完整版", "490 座島，桌機遊戲，開發中"], ["場景", "12 種建築、8 種天空、24 種角色造型"], ["對應", "節拍、和聲、旋律、段落、樂器、事件各自驅動一部分場景"]],
+        media: [
+          { src: "assets/aurelodia/title.jpg", w: 1600, h: 840, alt: "Aurelodia 標題畫面" },
+          { src: "assets/aurelodia/sunset-islands.jpg", w: 1280, h: 640, alt: "日落天空下的島嶼" },
+          { src: "assets/aurelodia/music-hall.jpg", w: 1280, h: 576, alt: "音樂廳內部" },
+        ],
+      },
+    },
+    {
+      // 音樂履歷（Kaine 2026-12-11）：文字從師大流音申請（附件 37 v7 自傳）與 104 履歷（~/Downloads/朱璽 (6).pdf「其他課外經驗」）選段貼上，不改寫。
+      // 依 2026-11-18 的指定，不列《從巴黎到臺灣》與年份。照片沿用原本 /me 的演出照片（/photos/）。
+      id: "music", wide: true, ai: false, type: "音樂履歷", title: "音樂會與展演", tone: "rose", icon: "concert",
+      sub: "在學期間師事中山大學音樂系作曲教授陳以軒，學習作曲與編曲。我有豐富的帶團經驗，多次擔任音樂會總負責人、作曲與指揮，並具備豐富的長笛與鋼琴獨奏經驗。我也編寫流行歌曲，並以鍵盤手身分上台演出。",
+      ways: ["畢業音樂會", "作曲發表會《理工交響之詩》", "聯合音樂會《DEAR LOVE》", "個人專輯《Everything Before 24》", "KC Voice 歌唱比賽評審"],
+      detail: {
+        masonry: true,
+        facts: [["演出", "多次於音樂會中擔任總負責人、指揮、作曲、器樂演出。"]],
+        media: [
+          { src: "/photos/performance-01.jpg", w: 960, h: 640, alt: "演出照片 1" },
+          { src: "/photos/performance-02.jpg", w: 960, h: 638, alt: "演出照片 2" },
+          { src: "/photos/performance-03.jpg", w: 960, h: 640, alt: "演出照片 3" },
+          { src: "/photos/performance-04.jpg", w: 640, h: 960, alt: "演出照片 4" },
+          { src: "/photos/performance-05.jpg", w: 689, h: 960, alt: "演出照片 5" },
+          { src: "/photos/performance-06.jpg", w: 886, h: 960, alt: "演出照片 6" },
+          { src: "/photos/performance-07.jpg", w: 707, h: 960, alt: "演出照片 7" },
+          { src: "/photos/performance-08.jpg", w: 960, h: 953, alt: "演出照片 8" },
+          { src: "/photos/performance-09.jpg", w: 686, h: 960, alt: "演出照片 9" },
+          { src: "/photos/performance-10.jpg", w: 960, h: 640, alt: "演出照片 10" },
+          { src: "/photos/performance-11.jpg", w: 640, h: 960, alt: "演出照片 11" },
+          { src: "/photos/performance-12.jpg", w: 960, h: 640, alt: "演出照片 12" },
+          { src: "/photos/performance-13.jpg", w: 960, h: 640, alt: "演出照片 13" },
+          { src: "/photos/performance-14.jpg", w: 640, h: 960, alt: "演出照片 14" },
+          { src: "/photos/performance-15.jpg", w: 960, h: 640, alt: "演出照片 15" },
+          { src: "/photos/performance-16.jpg", w: 960, h: 640, alt: "演出照片 16" },
+        ],
+      },
+    },
     {
       id: "kainnne", ai: true, type: "網站設計", title: "kainnne.com", tone: "lilac", icon: "web",
       ways: ["UI／UX", "前端", "互動設計"],
@@ -31,7 +78,9 @@ window.SITE = {
       detail: { media: [{ src: "assets/web/kainnne-com.jpg", w: 1440, h: 900, alt: "kainnne.com 首頁" }] },
     },
     {
-      id: "vn", ai: true, type: "遊戲委託案", title: "視覺小說", tone: "blue", icon: "game",
+      id: "vn", main: true, ai: true, type: "遊戲委託案", title: "視覺小說", tone: "blue", icon: "game",
+      cover: { src: "assets/vn/cg-12c.jpg", w: 1600, h: 900, alt: "視覺小說 CG" }, // 宣傳片封面印了數字，大卡改用 CG
+      sub: "一人獨立製作，系統、美術、配樂、音效與多語系。",
       ways: ["系統架構", "音樂監製", "音效設計", "多語系"],
       detail: {
         vnVideo: true,
