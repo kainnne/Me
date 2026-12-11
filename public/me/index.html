@@ -25,32 +25,29 @@
   <link rel="stylesheet" href="layout.css">
 </head>
 <body>
-  <!-- 第五版（2026-12-11）：部署在 kainnne.com/me。版型參考哲威揚官網 zwy.tw：個人卡下方是 01–04 分區，
-       用頁首的長短條切換（目前分區的條又粗又長，其他是短線），網址 #/works 可直接開某一區。
-       分區：01 Main Projects（Aurelodia、視覺小說）→ 02 Works → 03 Skills → 04 Design。右下角 Kain³e AI 是頁內對話框。
-       材質、色調、按鈕、Details、放大檢視沿用第四版（styles.css）；新版面在 layout.css。 -->
-  <a class="skip" href="#deck">跳到作品</a>
+  <!-- 第六版（2026-12-11）：部署在 kainnne.com/me。一頁式＋錨點：個人卡 → 01 Main Projects → 02 Works → 03 Skills → 04 Design。
+       頁首：左上 Kain³e 字標；中間是 kainnne.com 同款玻璃選單（錨點，目前所在分區會亮起）；右邊玻璃 Contact；窄螢幕改成 Menu。
+       01 Main Projects 照 zwy.tw 首頁輪播：兩件主要作品每 8 秒自動換張，長短條顯示進度，可點、可滑、可用方向鍵。
+       字卡只留標題與按鈕，條列收進 Details；Design 先列 6 項，其餘按「展開全部」。右下角 Kain³e AI 是頁內對話框。 -->
+  <a class="skip" href="#projects">跳到作品</a>
   <div class="bg" aria-hidden="true">
     <div class="bg__shader" id="bgShader"></div>
     <div class="bg__pointer"></div>
   </div>
   <header class="hdr" id="hdr">
     <div class="hdr__in shell">
-      <a class="brand ix" href="#top" id="brand" aria-label="朱璽 Kaine Zhu，回到頂端">
-        <img class="brand__mark" src="assets/brand/kainnne-mark-512.png" alt="" width="30" height="31">
-        <span class="brand__name"><b>朱璽</b><small lang="en">Kaine Zhu</small></span>
+      <a class="brand gpill ix" href="#top" id="brand" aria-label="Kain³e，回到頂端">
+        <img class="brand__word" src="assets/brand/kain-cubed-wordmark.svg" alt="" width="92" height="32">
       </a>
-      <nav class="deck-nav" aria-label="分區">
-        <p class="deck-nav__count" aria-hidden="true"><b id="deckNow">01</b><span>/ 04</span></p>
-        <div class="bars" role="tablist" aria-label="切換分區" id="bars">
-          <button class="bar is-active" type="button" role="tab" id="tab-projects" aria-controls="slide-projects" aria-selected="true"><i></i><span lang="en">Main Projects</span></button>
-          <button class="bar" type="button" role="tab" id="tab-works" aria-controls="slide-works" aria-selected="false" tabindex="-1"><i></i><span lang="en">Works</span></button>
-          <button class="bar" type="button" role="tab" id="tab-skills" aria-controls="slide-skills" aria-selected="false" tabindex="-1"><i></i><span lang="en">Skills</span></button>
-          <button class="bar" type="button" role="tab" id="tab-design" aria-controls="slide-design" aria-selected="false" tabindex="-1"><i></i><span lang="en">Design</span></button>
-        </div>
+      <nav class="gnav" id="gnav" aria-label="頁面分區">
+        <a class="gnav__link ix" href="#projects"><span class="num">01</span>Projects</a>
+        <a class="gnav__link ix" href="#works"><span class="num">02</span>Works</a>
+        <a class="gnav__link ix" href="#skills"><span class="num">03</span>Skills</a>
+        <a class="gnav__link ix" href="#design"><span class="num">04</span>Design</a>
       </nav>
+      <button class="gpill gnav-menu ix" type="button" id="menuBtn" aria-expanded="false" aria-controls="gnav">Menu</button>
       <div class="contact-control">
-        <button class="nav-cta ix" type="button" id="contactBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="contactPop">Contact</button>
+        <button class="gpill ix" type="button" id="contactBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="contactPop">Contact</button>
         <div class="contact-popover" id="contactPop" role="dialog" aria-label="Contact" hidden>
           <div class="contact-popover-head"><span>Contact</span><button type="button" id="contactClose" aria-label="關閉聯絡方式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
           <a href="mailto:ryanzhu@kainnne.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><strong>EMAIL</strong><small>ryanzhu@kainnne.com</small></span></a>
@@ -81,46 +78,55 @@
       </div>
     </section>
 
-    <section class="deck shell" id="deck" aria-label="作品與能力">
-      <div class="deck__stage" id="deckStage">
-        <section class="slide is-active" id="slide-projects" role="tabpanel" aria-labelledby="tab-projects" data-key="projects" data-tint="blue" data-tone="blue">
-          <div class="sec__head"><span class="num">01</span><h2 lang="en">Main Projects</h2></div>
-          <div class="main-grid" id="mainGrid"></div>
-        </section>
-        <section class="slide" id="slide-works" role="tabpanel" aria-labelledby="tab-works" data-key="works" data-tint="mint" data-tone="rose" hidden>
-          <div class="sec__head"><span class="num">02</span><h2 lang="en">Works</h2></div>
-          <div class="project-grid" id="grid"></div>
-        </section>
-        <section class="slide" id="slide-skills" role="tabpanel" aria-labelledby="tab-skills" data-key="skills" data-tint="lilac" data-tone="lilac" hidden>
-          <div class="sec__head"><span class="num">03</span><h2 lang="en">Skills</h2></div>
+    <section class="sec shell" id="projects" data-tint="blue" aria-labelledby="h-projects">
+      <div class="sec__head">
+        <span class="num">01</span><h2 id="h-projects" lang="en">Main Projects</h2>
+        <div class="reel-ctrl" id="reelCtrl">
+          <p class="reel-count" aria-hidden="true"><b id="reelNow">01</b><span id="reelAll">/ 02</span></p>
+          <div class="reel-bars" role="tablist" aria-label="切換主要作品" id="reelBars"></div>
+          <button class="reel-arrow ix" type="button" id="reelPrev" aria-label="上一件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="reel-arrow ix" type="button" id="reelNext" aria-label="下一件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="reel" id="reel" aria-roledescription="輪播" aria-label="主要作品"></div>
+    </section>
+
+    <section class="sec shell" id="works" data-tint="mint" aria-labelledby="h-works">
+      <div class="sec__head"><span class="num">02</span><h2 id="h-works" lang="en">Works</h2></div>
+      <div class="project-grid" id="grid"></div>
+    </section>
+
+    <section class="sec shell" id="skills" data-tint="lilac" aria-labelledby="h-skills">
+      <div class="sec__head"><span class="num">03</span><h2 id="h-skills" lang="en">Skills</h2></div>
           <ul class="skills">
             <li class="skill ix tone-blue" data-go="vn"><span class="skill__spot" aria-hidden="true"></span><i class="icon-tile" data-icon="arch"></i><b>系統架構</b><small>AI Agent 與地端 AI 系統</small></li>
             <li class="skill ix tone-lilac" data-go="kainnne"><span class="skill__spot" aria-hidden="true"></span><i class="icon-tile" data-icon="web"></i><b>UI／UX 設計</b><small>網站、介面與前端</small></li>
-            <li class="skill ix tone-rose" data-go="slide:design"><span class="skill__spot" aria-hidden="true"></span><i class="icon-tile" data-icon="text"></i><b>文字規範</b><small>替 AI 訂寫作與介面文字規則</small></li>
+            <li class="skill ix tone-rose" data-go="sec:design"><span class="skill__spot" aria-hidden="true"></span><i class="icon-tile" data-icon="text"></i><b>文字規範</b><small>替 AI 訂寫作與介面文字規則</small></li>
             <li class="skill ix tone-berry" data-go="eb24"><span class="skill__spot" aria-hidden="true"></span><i class="icon-tile" data-icon="concert"></i><b>音樂創作</b><small>作曲、製譜、指揮、鋼琴、長笛</small></li>
             <li class="skill ix tone-mint" data-go="video"><span class="skill__spot" aria-hidden="true"></span><i class="icon-tile" data-icon="film"></i><b>影片製作</b><small>腳本、配音、混音、字幕</small></li>
             <li class="skill ix tone-peach" data-go="design"><span class="skill__spot" aria-hidden="true"></span><i class="icon-tile" data-icon="design"></i><b>平面設計</b><small>海報、邀請卡、節目單、樂譜封面</small></li>
           </ul>
-        </section>
-        <section class="slide" id="slide-design" role="tabpanel" aria-labelledby="tab-design" data-key="design" data-tint="peach" data-tone="peach" hidden>
-          <div class="sec__head"><span class="num">04</span><h2 lang="en">Design</h2><p class="sec__sub" lang="en">Concept · Tool · Example</p></div>
+    </section>
+
+    <section class="sec shell" id="design" data-tint="peach" aria-labelledby="h-design">
+      <div class="sec__head"><span class="num">04</span><h2 id="h-design" lang="en">Design</h2><p class="sec__sub" lang="en">Concept · Tool · Example</p></div>
           <div class="panel notes-panel tone-peach rv">
         <span class="panel__spot" aria-hidden="true"></span>
         <ol class="feature-list notes" id="notes" data-lenis-prevent tabindex="0" aria-label="設計做法">
               <li><span>01</span><div><b lang="en">Design Tokens</b><code>CSS Custom Properties：亮暗兩組色票＋6 個色調</code><small>--tone、--tone-deep 讓字卡、按鈕、編號同色</small></div></li>
               <li><span>02</span><div><b lang="en">Glassmorphism</b><code>backdrop-filter、色調漸層、角落光球、內緣高光</code><small>字卡、分頁、Contact 共用同一種材質</small></div></li>
               <li><span>03</span><div><b lang="en">Theming</b><code>data-mood 狀態＋CSS 變數＋Shader uniforms 同步</code><small>打開 Contact 整頁轉暗，關掉回亮色</small></div></li>
-              <li><span>04</span><div><b lang="en">Tab Deck</b><code>ARIA tablist＋網址 #/works＋左右滑動</code><small>頁首的長短條切換分區，目前那一區的條又粗又長</small></div></li>
+              <li><span>04</span><div><b lang="en">Carousel</b><code>Web Animations 進度條＋ARIA tablist＋左右滑動</code><small>主要作品每 8 秒換張，目前那張的條又粗又長；點了會多停一下</small></div></li>
               <li><span>05</span><div><b lang="en">Kain³e AI</b><code>頁內對話框＋目前分區當上下文</code><small>問「這是什麼」時，AI 看得到你正在看的分區</small></div></li>
               <li><span>06</span><div><b lang="en">FLIP Animation</b><code>只動 transform 與 opacity，不觸發重排</code><small>頭銜展開時該列移到最上面</small></div></li>
-              <li><span>07</span><div><b lang="en">Progressive Disclosure</b><code>收合抽屜＋details 元素</code><small>Details 展開細節、AI 分工表</small></div></li>
+              <li><span>07</span><div><b lang="en">Progressive Disclosure</b><code>收合抽屜＋details 元素</code><small>字卡只留標題，條列與細節收進 Details</small></div></li>
               <li><span>08</span><div><b lang="en">Micro-interaction</b><code>hover、press、focus 三態＋指標光點</code><small>字卡浮起、圖示旋轉、名字逐字跳動</small></div></li>
               <li><span>09</span><div><b lang="en">Touch Parity</b><code>Pointer Events 統一滑鼠與觸控</code><small>手機按住＝指向，放開＝點擊，長按不選字</small></div></li>
-              <li><span>10</span><div><b lang="en">Responsive</b><code>CSS Grid、clamp()、1040／860／760 斷點</code><small>兩欄改單欄，窄螢幕只留長短條</small></div></li>
+              <li><span>10</span><div><b lang="en">Responsive</b><code>CSS Grid、clamp()、1040／860／760 斷點</code><small>兩欄改單欄，窄螢幕把選單收進 Menu</small></div></li>
               <li><span>11</span><div><b lang="en">WebGL Background</b><code>Paper Shaders MeshGradient</code><small>每個分區換一組淡色調</small></div></li>
-              <li><span>12</span><div><b lang="en">Smooth Scroll</b><code>Lenis＋ScrollTrigger</code><small>切換分區時字卡依序浮上</small></div></li>
+              <li><span>12</span><div><b lang="en">Scrollspy</b><code>Lenis＋ScrollTrigger＋錨點</code><small>捲到哪一區，頁首選單就亮哪一個</small></div></li>
               <li><span>13</span><div><b lang="en">Performance</b><code>loading="lazy"、preload="none"、rAF 節流、Shader 降到 720p、模糊半徑 25→16px</code><small>影片點開才載入，滑鼠光點每一幀最多更新一次，降低 GPU 運算量</small></div></li>
-              <li><span>14</span><div><b lang="en">Accessibility</b><code>ARIA tablist、inert、焦點鎖定、prefers-reduced-motion</code><small>鍵盤可完整操作，減少動態時全部靜止</small></div></li>
+              <li><span>14</span><div><b lang="en">Accessibility</b><code>ARIA tablist、inert、焦點鎖定、prefers-reduced-motion</code><small>鍵盤可完整操作；減少動態時輪播不自動換</small></div></li>
               <li><span>15</span><div><b lang="en">Typography</b><code>Comfortaa、Nunito、DM Mono、Noto Sans TC</code><small>標題用圓體，編號用等寬字</small></div></li>
               <li><span>16</span><div><b lang="en">Content Rule</b><code>每個字都要有辨識、導覽或操作用途</code><small>不放宣傳句，按鈕不加箭頭</small></div></li>
               <li><span>17</span><div><b lang="en">Video Delivery</b><code>H.264、CRF 27、位元率上限 2.2 Mbps、每 2 秒一個關鍵影格、faststart</code><small>影片不用整支下載就能起播，拖曳進度也不卡</small></div></li>
@@ -128,9 +134,7 @@
               <li><span>19</span><div><b lang="en">AI Workflow</b><code>Claude Code、Codex 多代理協作</code><small>自訂設計規則、交接文件與驗收流程</small></div></li>
             </ol>
       </div>
-        </section>
-      </div>
-      <a class="pager ix" id="pager" href="#/works"><span class="pager__label">Next</span><span class="num" id="pagerNum">02</span><b lang="en" id="pagerName">Works</b></a>
+      <button class="notes-more act ix" type="button" id="notesMore" aria-expanded="false" aria-controls="notes" hidden>展開全部</button>
     </section>
   </main>
 

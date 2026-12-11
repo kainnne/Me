@@ -1,4 +1,4 @@
-/* 朱璽 Kaine Zhu 作品集：分區捲動、作品細節與媒體檢視。 */
+/* 朱璽 Kaine Zhu 作品集（第六版）：一頁式錨點、主要作品輪播、作品細節與媒體檢視。 */
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -327,21 +327,22 @@ function cardHTML(w, n) {
     <button class="act ix${w.main || w.open ? "" : " act--main"}" type="button" data-details aria-expanded="false" aria-controls="drawer">Details</button>
   </div>`;
   const attrs = `data-id="${w.id}" id="work-${w.id}"`, spot = '<span class="card__spot" aria-hidden="true"></span>';
+  // 第六版：Works 的字卡只留標題與按鈕，條列收進 Details（Kaine 2026-12-11：子項目要乾淨收合）。
   if (w.wide) {
     // 音樂履歷：整排寬卡，左邊文字，右邊是原本 /me 那條一直往前跑的演出照片。
     const shots = w.detail.media;
     const loop = (copy) => `<div class="rail__loop"${copy ? ' aria-hidden="true"' : ""}>${shots.map((m, k) =>
       `<button type="button" class="rail__shot" data-k="${k}" style="--ar:${m.w}/${m.h}"${copy ? ' tabindex="-1"' : ` aria-label="放大：${esc(m.alt)}"`}><img src="${m.src}" alt="" loading="lazy" decoding="async" width="${m.w}" height="${m.h}"></button>`).join("")}</div>`;
     return `<article class="project-card wide-card ix tone-${w.tone}" ${attrs}>
-      ${spot}<div class="wide-card__copy">${head}<div class="card__copy">${title}<p class="main-card__sub">${esc(w.sub)}</p></div>${features}${actions}</div>
+      ${spot}<div class="wide-card__copy">${head}<div class="card__copy">${title}<p class="main-card__sub">${esc(w.sub)}</p></div>${actions}</div>
       <div class="rail" role="group" aria-label="演出照片"><div class="rail__track">${loop(false)}${loop(true)}</div></div>
     </article>`;
   }
   if (!w.main) return `<article class="project-card ix tone-${w.tone}" ${attrs}>
-    ${spot}${head}<div class="card__copy">${title}</div>${features}${actions}
+    ${spot}${head}<div class="card__copy">${title}</div>${actions}
   </article>`;
   const { src, alt, w: width, h: height } = w.cover;
-  return `<article class="main-card glass ix tone-${w.tone}" ${attrs}>
+  return `<article class="main-card glass ix tone-${w.tone}${n === 0 ? " is-active" : ""}" ${attrs} aria-roledescription="投影片" aria-label="${n + 1} / ${S.WORKS.filter((x) => x.main).length}：${esc(w.title)}">
     ${spot}<figure class="main-card__media"><img src="${esc(src)}" alt="${esc(alt)}" width="${width}" height="${height}"
       loading="${n === 0 ? "eager" : "lazy"}"${n === 0 ? ' fetchpriority="high"' : ""} decoding="async"></figure>
     <div class="main-card__body">${head}${title}<p class="main-card__sub">${esc(w.sub)}</p>
@@ -349,7 +350,7 @@ function cardHTML(w, n) {
     </div>
   </article>`;
 }
-$("#mainGrid").innerHTML = S.WORKS.filter((w) => w.main).map(cardHTML).join("");
+$("#reel").innerHTML = S.WORKS.filter((w) => w.main).map(cardHTML).join("");
 $("#grid").innerHTML = S.WORKS.filter((w) => !w.main).map(cardHTML).join("");
 const cards = $$(".main-card, .project-card");
 $$(".wide-card").forEach((c) => {
@@ -370,6 +371,11 @@ drawer.hidden = true;
 let openCard = null, audio = null;
 function placeDrawer() {
   if (!openCard) return;
+  if (openCard.classList.contains("main-card")) {
+    const reelEl = $("#reel");
+    if (reelEl.nextElementSibling !== drawer) reelEl.after(drawer);
+    return;
+  }
   const grid = openCard.parentElement, cards = $$(":scope > [data-id]", grid);
   const i = cards.indexOf(openCard), c = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
   let cell = 0;
@@ -388,6 +394,7 @@ function fmt(t) { if (!isFinite(t)) return "0:00"; const m = Math.floor(t / 60),
 function detailHTML(w) {
   const d = w.detail || {};
   const info = [`<h3 class="drawer__title">${esc(w.title)}</h3>`];
+  if (!w.main && w.ways && w.ways.length) info.push(`<ol class="feature-list drawer__ways">${w.ways.map((x, k) => `<li><span>${number(k)}</span>${esc(x)}</li>`).join("")}</ol>`);
   if (d.track) info.push(`<div class="player"><button type="button" class="player__btn ix" aria-label="播放：${esc(S.TRACKS[d.track].title)}"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></button><div class="player__bar" role="slider" tabindex="0" aria-label="播放位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span class="player__t">0:00</span></div>`);
   if (d.facts) info.push(`<dl class="facts">${d.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`);
   if (d.links) info.push(`<ul class="links">${d.links.map((l) => `<li><a class="act ix" href="${l.href}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("")}</ul>`);
@@ -459,6 +466,7 @@ function toggle(c) {
   }
   openCard = c;
   setOpen(c, true);
+  reelHold("drawer", c.classList.contains("main-card"));
   const { html, group } = detailHTML(w);
   drawer.className = "drawer ix tone-" + w.tone;
   drawer.setAttribute("aria-label", w.type + " " + w.title);
@@ -485,6 +493,7 @@ function closeDrawer(focusCard) {
   openCard = null;
   stopAudio();
   setOpen(c, false);
+  reelHold("drawer", false);
   const done = () => { drawer.hidden = true; drawer.innerHTML = ""; syncShader(); refreshReveals(); };
   if (hasGsap && !reduce) gsap.to(drawer, { overwrite: true, height: 0, autoAlpha: 0, duration: 0.45, ease: "power3.inOut", onComplete: () => { done(); gsap.set(drawer, { clearProps: "all" }); } });
   else done();
@@ -493,174 +502,245 @@ function closeDrawer(focusCard) {
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.defaultPrevented) return;
   if (contactOpen) closeContact(true);
+  else if (menuOpen()) closeMenu(true);
   else if (openCard) closeDrawer(true);
   else if (roleOpen) closeRole();
 });
 
-/* ===== 01–04 分區：頁首的長短條切換（參考 zwy.tw 的輪播控制） =====
-   目前分區的條又粗又長，其他是短線。網址 #/works 可以直接開某一區；左右滑動、方向鍵也能切換。 */
-const deck = $("#deck"), stage = $("#deckStage");
-const slides = $$(".slide", stage);
-const bars = $$(".bar", $("#bars"));
-const KEYS = slides.map((el) => el.dataset.key);
-const NAMES = slides.map((el) => $("h2", el).textContent.trim());
-const deckNow = $("#deckNow"), pager = $("#pager");
-const deckNav = $(".deck-nav");
-let current = 0, switching = null;
+/* ===== 頁首選單：錨點，捲到哪一區就亮哪一個（kainnne.com 的玻璃選單） ===== */
+const SECS = $$("main > .sec");
+const KEYS = SECS.map((el) => el.id);
+const NAMES = SECS.map((el) => $("h2", el).textContent.trim());
+const navLinks = $$(".gnav__link");
+const gnav = $("#gnav"), menuBtn = $("#menuBtn");
+let currentSec = null;
+function secIndexNow() {
+  const line = HDR_SPACE() + innerHeight * 0.22;
+  let k = -1;
+  SECS.forEach((el, i) => { if (el.getBoundingClientRect().top <= line) k = i; });
+  return k;
+}
+function paintNav() {
+  const k = secIndexNow();
+  if (k === currentSec) return;
+  currentSec = k;
+  navLinks.forEach((a, i) => {
+    a.classList.toggle("is-active", i === k);
+    if (i === k) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+  });
+  setTint(k < 0 ? "rose" : SECS[k].dataset.tint);
+}
+addEventListener("scroll", paintNav, { passive: true });
+addEventListener("resize", paintNav);
+function goSec(key, hash = true) {
+  const el = document.getElementById(key);
+  if (!el) return;
+  if (hash) history.replaceState(null, "", "#" + key);
+  scrollToY(topOf(el) - HDR_SPACE() + 1);
+}
+const menuOpen = () => gnav.classList.contains("is-open");
+function openMenu() {
+  gnav.classList.add("is-open");
+  menuBtn.setAttribute("aria-expanded", "true");
+  if (hasGsap && !reduce) gsap.fromTo(gnav, { autoAlpha: 0, y: -10, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)", clearProps: "all" });
+}
+function closeMenu(focus) {
+  if (!menuOpen()) return;
+  gnav.classList.remove("is-open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  if (focus) menuBtn.focus();
+}
+menuBtn.addEventListener("click", (e) => { e.stopPropagation(); if (contactOpen) closeContact(); menuOpen() ? closeMenu() : openMenu(); });
+document.addEventListener("pointerdown", (e) => { if (menuOpen() && !e.target.closest("#gnav, #menuBtn")) closeMenu(); });
+cBtn.addEventListener("click", () => closeMenu());
+navLinks.forEach((a) => a.addEventListener("click", (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  closeMenu();
+  goSec(a.hash.slice(1));
+}));
+/* 網址 #works 直接到那一區；舊網址 #/works（第五版與 /works 轉址）也認得。 */
+function fromHash(initial) {
+  const key = location.hash.replace(/^#\/?/, "");
+  if (!KEYS.includes(key)) return;
+  if (location.hash.startsWith("#/")) history.replaceState(null, "", "#" + key);
+  if (initial) requestAnimationFrame(() => window.scrollTo(0, topOf(document.getElementById(key)) - HDR_SPACE() + 1));
+  else goSec(key, false);
+}
+addEventListener("hashchange", () => fromHash(false));
+fromHash(true);
 
-function deckInView() {
-  const r = deck.getBoundingClientRect();
-  return r.top < innerHeight * 0.55 && r.bottom > HDR_SPACE();
-}
-function revealSlide(el) {
-  if (!hasGsap || reduce) return;
-  const items = $$(".sec__head, .main-card, .project-card, .skill, .notes-panel", el);
-  gsap.fromTo(items, { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "expo.out", stagger: 0.05, clearProps: "transform,opacity,visibility" });
-}
-function paintDeck() {
-  const el = slides[current];
-  bars.forEach((b, k) => {
-    const on = k === current;
+/* ===== 01 Main Projects：輪播（照 zwy.tw 首頁） =====
+   每 8 秒換一張，目前那張的條又粗又長、跟著時間填滿。點條或箭頭換張後多停一下；在卡片裡點東西時至少再停 4 秒。
+   捲出畫面、切到別的分頁、打開 Details 或放大檢視、用鍵盤進到輪播裡時暫停；減少動態時不自動換。 */
+const reel = $("#reel"), reelSlides = $$(".main-card", reel), reelCtrl = $("#reelCtrl");
+const DUR = 8, HOLD = 1.6, NUDGE = 4;
+let rCur = 0, rAnim = null;
+const rHold = new Set();
+$("#reelAll").textContent = "/ " + number(reelSlides.length - 1);
+$("#reelBars").innerHTML = reelSlides.map((c, i) => `<button class="rbar" type="button" role="tab" aria-controls="${c.id}" aria-label="${esc(WORK(c.dataset.id).title)}"><i class="rbar__track"><b class="rbar__fill"></b></i></button>`).join("");
+const rBars = $$(".rbar", reelCtrl), rFills = rBars.map((b) => $(".rbar__fill", b));
+function paintReel() {
+  rBars.forEach((b, i) => {
+    const on = i === rCur;
     b.classList.toggle("is-active", on);
     b.setAttribute("aria-selected", on ? "true" : "false");
     b.tabIndex = on ? 0 : -1;
   });
-  deckNow.textContent = number(current);
-  deckNav.className = "deck-nav tone-" + el.dataset.tone;
-  const next = (current + 1) % slides.length;
-  pager.href = "#/" + KEYS[next];
-  $("#pagerNum").textContent = number(next);
-  $("#pagerName").textContent = NAMES[next];
-  pager.className = "pager ix tone-" + slides[next].dataset.tone;
-  if (deckInView()) setTint(el.dataset.tint);
+  reelSlides.forEach((c, i) => { const on = i === rCur; c.inert = !on; c.setAttribute("aria-hidden", on ? "false" : "true"); });
+  $("#reelNow").textContent = number(rCur);
+  reelCtrl.className = "reel-ctrl tone-" + WORK(reelSlides[rCur].dataset.id).tone;
 }
-/* to：目標分區；opts.scroll＝切完把分區頂端捲到頁首下方；opts.hash＝更新網址。 */
-function show(to, opts = {}) {
-  to = (to + slides.length) % slides.length;
-  const { scroll = true, hash = true, focus = false } = opts;
-  if (hash) history.replaceState(null, "", "#/" + KEYS[to]);
-  if (to === current) {
-    if (scroll) scrollToY(topOf(stage) - HDR_SPACE());
-    return;
-  }
-  if (openCard) closeDrawer(false);
-  stopAudio();
-  const from = slides[current], into = slides[to], dir = to > current ? 1 : -1;
-  current = to;
-  paintDeck();
-  if (switching) switching.progress(1);
-  const swap = () => {
-    from.hidden = true; from.classList.remove("is-active");
-    into.hidden = false; into.classList.add("is-active");
-    if (scroll && topOf(stage) - HDR_SPACE() < scrollY - 4) scrollToY(topOf(stage) - HDR_SPACE());
-    else if (scroll && !deckInView()) scrollToY(topOf(stage) - HDR_SPACE());
-    if (focus) bars[current].focus({ preventScroll: true });
-    if (hasGsap && !reduce) {
-      gsap.fromTo(into, { x: 34 * dir, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.55, ease: "expo.out", clearProps: "transform,opacity,visibility" });
-      revealSlide(into);
-    }
-    if (lenis) lenis.resize();
-    setTint(into.dataset.tint);
-  };
+function syncReel() {
+  if (!rAnim || rAnim.playState === "finished") return;
+  if (rHold.size) rAnim.pause(); else rAnim.play();
+}
+function reelHold(reason, on) {
+  if (on) rHold.add(reason); else rHold.delete(reason);
+  syncReel();
+}
+function runReel(sec = DUR, from = 0) {
+  if (rAnim) { rAnim.onfinish = null; rAnim.cancel(); }
+  rFills.forEach((f, i) => { f.style.transform = i < rCur ? "scaleX(1)" : "scaleX(0)"; });
+  if (reduce || reelSlides.length < 2 || !rFills[rCur].animate) { rFills[rCur].style.transform = "scaleX(1)"; rAnim = null; return; }
+  rAnim = rFills[rCur].animate([{ transform: `scaleX(${from})` }, { transform: "scaleX(1)" }], { duration: sec * 1000, easing: "linear", fill: "forwards" });
+  rAnim.onfinish = () => showReel(rCur + 1, 1);
+  syncReel();
+}
+function showReel(n, dir = 1, hold = false) {
+  n = (n + reelSlides.length) % reelSlides.length;
+  if (n === rCur) { runReel(hold ? DUR * HOLD : DUR); return; }
+  if (openCard && openCard.classList.contains("main-card")) closeDrawer(false);
+  const from = reelSlides[rCur], to = reelSlides[n];
+  rCur = n;
+  paintReel();
   if (hasGsap && !reduce) {
-    switching = gsap.to(from, { x: -26 * dir, autoAlpha: 0, duration: 0.22, ease: "power2.in", onComplete: () => { gsap.set(from, { clearProps: "all" }); switching = null; swap(); } });
-  } else swap();
+    gsap.killTweensOf([from, to]);
+    gsap.to(from, { autoAlpha: 0, x: -36 * dir, duration: 0.42, ease: "power2.in", onComplete: () => { from.classList.remove("is-active"); gsap.set(from, { clearProps: "all" }); } });
+    to.classList.add("is-active");
+    gsap.fromTo(to, { autoAlpha: 0, x: 56 * dir }, { autoAlpha: 1, x: 0, duration: 0.95, delay: 0.22, ease: "expo.out", clearProps: "all" });
+    gsap.fromTo($$(".card__head, .card__type, .card__title, .main-card__sub, .feature-list li, .actions", to), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.75, stagger: 0.045, delay: 0.32, ease: "expo.out", clearProps: "all" });
+  } else {
+    from.classList.remove("is-active");
+    to.classList.add("is-active");
+  }
+  runReel(hold ? DUR * HOLD : DUR);
 }
-
-bars.forEach((b, k) => {
-  b.addEventListener("click", () => show(k));
+function reelNudge() {
+  if (!rAnim || rAnim.playState === "finished") return;
+  const total = rAnim.effect.getTiming().duration, t = rAnim.currentTime || 0;
+  if (total - t >= NUDGE * 1000) return;
+  runReel(NUDGE, Math.min(0.98, t / total));
+}
+rBars.forEach((b, i) => {
+  b.addEventListener("click", () => showReel(i, i >= rCur ? 1 : -1, true));
   b.addEventListener("keydown", (e) => {
-    const d = { ArrowRight: 1, ArrowLeft: -1, Home: -current, End: slides.length - 1 - current }[e.key];
-    if (d === undefined) return;
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
     e.preventDefault();
-    show(current + d, { scroll: false, focus: true });
+    showReel(rCur + d, d, true);
+    rBars[rCur].focus({ preventScroll: true });
   });
 });
-pager.addEventListener("click", (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  show(current + 1);
-});
-
-/* 觸控左右滑動切換；在照片條、Details、按鈕上開始的手勢不算。 */
-let swipe = null;
-stage.addEventListener("pointerdown", (e) => {
-  if (e.pointerType === "mouse" || e.target.closest(".drawer, .rail, input, .player")) return;
-  swipe = { x: e.clientX, y: e.clientY };
+$("#reelPrev").addEventListener("click", () => showReel(rCur - 1, -1, true));
+$("#reelNext").addEventListener("click", () => showReel(rCur + 1, 1, true));
+let rSwipe = null;
+reel.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse" || e.target.closest("input, .player")) return;
+  rSwipe = { x: e.clientX, y: e.clientY };
 }, { passive: true });
-stage.addEventListener("pointerup", (e) => {
-  if (!swipe) return;
-  const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
-  swipe = null;
-  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) show(current + (dx < 0 ? 1 : -1), { scroll: false });
+reel.addEventListener("pointerup", (e) => {
+  if (!rSwipe) return;
+  const dx = e.clientX - rSwipe.x, dy = e.clientY - rSwipe.y;
+  rSwipe = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    rSwiped = true;
+    setTimeout(() => { rSwiped = false; }, 400);
+    showReel(rCur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, true);
+  }
 }, { passive: true });
-stage.addEventListener("pointercancel", () => { swipe = null; });
-
-function fromHash(initial) {
-  const k = KEYS.indexOf(location.hash.replace(/^#\/?/, ""));
-  if (k < 0) return;
-  if (initial) {
-    slides.forEach((el, i) => { el.hidden = i !== k; el.classList.toggle("is-active", i === k); });
-    current = k;
-    paintDeck();
-    requestAnimationFrame(() => window.scrollTo(0, topOf(stage) - HDR_SPACE()));
-  } else show(k, { hash: false });
+reel.addEventListener("pointercancel", () => { rSwipe = null; });
+// 滑動換張後瀏覽器仍會送出 click：吞掉這一次，免得順便打開 Details
+let rSwiped = false;
+reel.addEventListener("click", (e) => { if (rSwiped) { rSwiped = false; e.stopPropagation(); e.preventDefault(); } }, true);
+reel.addEventListener("click", () => reelNudge());
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([en]) => reelHold("view", !en.isIntersecting), { threshold: 0.25 }).observe(reel);
 }
-addEventListener("hashchange", () => fromHash(false));
-fromHash(true);
-paintDeck();
+document.addEventListener("visibilitychange", () => reelHold("page", document.hidden));
+$("#projects").addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) reelHold("focus", true); });
+$("#projects").addEventListener("focusout", (e) => { if (!$("#projects").contains(e.relatedTarget)) reelHold("focus", false); });
+new MutationObserver(() => reelHold("lightbox", !$("#lightbox").hidden)).observe($("#lightbox"), { attributes: true, attributeFilter: ["hidden"] });
+paintReel();
+runReel();
+
+/* ===== 04 Design：先列 6 項，其餘按「展開全部」 ===== */
+const notesList = $("#notes"), notesMore = $("#notesMore");
+const extraNotes = $$(":scope > li", notesList).slice(6);
+if (extraNotes.length) {
+  extraNotes.forEach((li) => li.classList.add("is-more"));
+  notesMore.hidden = false;
+  notesMore.textContent = `展開全部 ${extraNotes.length + 6} 項`;
+  notesMore.addEventListener("click", () => {
+    const on = !notesList.classList.contains("is-expanded");
+    notesList.classList.toggle("is-expanded", on);
+    notesMore.setAttribute("aria-expanded", String(on));
+    notesMore.textContent = on ? "收合" : `展開全部 ${extraNotes.length + 6} 項`;
+    if (on && hasGsap && !reduce) gsap.fromTo(extraNotes, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.03, ease: "expo.out", clearProps: "all" });
+    if (!on) scrollToY(topOf($("#design")) - HDR_SPACE() + 1);
+    if (lenis) lenis.resize();
+    refreshReveals();
+  });
+}
 
 /* 能力卡連到作品或分區。 */
 $$(".skill[data-go]").forEach((sk) => {
-  const id = sk.dataset.go, isSlide = id.startsWith("slide:");
+  const id = sk.dataset.go, isSec = id.startsWith("sec:");
   sk.tabIndex = 0;
   sk.setAttribute("role", "link");
-  sk.setAttribute("aria-label", $("b", sk).textContent + (isSlide ? "：看 Design" : "：看對應作品"));
+  sk.setAttribute("aria-label", $("b", sk).textContent + (isSec ? "：看 Design" : "：看對應作品"));
   const go = () => {
-    if (isSlide) return show(KEYS.indexOf(id.slice(6)));
+    if (isSec) return goSec(id.slice(4));
     const target = document.getElementById("work-" + id);
-    show(slides.indexOf(target.closest(".slide")), { scroll: false });
-    setTimeout(() => {
-      scrollToY(topOf(target) - HDR_SPACE());
-      target.animate([{ borderColor: "rgb(var(--tone-deep))" }, { borderColor: "rgb(var(--tone-deep))" }], { duration: 1600 });
-      $("[data-details]", target).focus({ preventScroll: true });
-    }, hasGsap && !reduce ? 320 : 0);
+    if (!target) return;
+    const k = reelSlides.indexOf(target);
+    if (k >= 0) showReel(k, k >= rCur ? 1 : -1, true);
+    const el = k >= 0 ? reel : target;
+    scrollToY(topOf(el) - HDR_SPACE() - (k >= 0 ? 60 : 0));
+    target.animate([{ borderColor: "rgb(var(--tone-deep))" }, { borderColor: "rgb(var(--tone-deep))" }], { duration: 1600 });
+    $("[data-details]", target).focus({ preventScroll: true });
   };
   sk.addEventListener("click", go);
   sk.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 });
 
-/* 背景色調：在個人卡時是玫瑰色，捲到分區就換成目前分區的色調。 */
-const tintWatch = () => setTint(deckInView() ? slides[current].dataset.tint : "rose");
-addEventListener("scroll", tintWatch, { passive: true });
-tintWatch();
+paintNav();
 paint();
 
 function refreshReveals() {
   if (hasScrollTrigger && !reduce) ScrollTrigger.refresh(true);
 }
 if (hasScrollTrigger && !reduce) {
-  ScrollTrigger.batch(".rv", {
-    start: "top bottom", once: true,
+  ScrollTrigger.batch(".rv, .sec__head, .reel, .project-card, .skill, .notes-panel", {
+    start: "top 92%", once: true,
     onEnter: (els) => gsap.fromTo(els, { y: 28, opacity: 0 }, {
       y: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.06, clearProps: "transform,opacity",
     }),
   });
-  ScrollTrigger.create({ trigger: deck, start: "top 85%", once: true, onEnter: () => revealSlide(slides[current]) });
 }
 
 /* ===== Kain³e AI：右下角按鈕，第一次點才載入對話框（照 zwy.tw 的 ZWY AI） =====
    window.kainnneAiContext() 把目前畫面交給 AI：網址、頁面標題、正在看的分區與那一區的文字。 */
 window.kainnneAiContext = () => {
-  const inDeck = deckInView();
-  const el = inDeck ? slides[current] : $("#profile");
+  const k = secIndexNow();
+  const el = k < 0 ? $("#profile") : KEYS[k] === "projects" ? reelSlides[rCur] : SECS[k];
   const open = openCard ? `\n[已展開] ${drawer.innerText}` : "";
   const text = (el.innerText + open).replace(/\s+\n/g, "\n").replace(/[ \t]+/g, " ").trim().slice(0, 1900);
   return {
     url: location.href,
     title: document.title,
-    section: inDeck ? `${number(current)} ${NAMES[current]}` : "個人卡（頭銜）",
-    sectionKey: inDeck ? KEYS[current] : "profile",
+    section: k < 0 ? "個人卡（頭銜）" : `${number(k)} ${NAMES[k]}`,
+    sectionKey: k < 0 ? "profile" : KEYS[k],
     text,
   };
 };
