@@ -116,6 +116,57 @@ function GeminiPortal({ language }: { language: SiteLanguage }) {
   );
 }
 
+// Kain³e AI launcher: the first click loads public/assistant/kaine-ai.{css,js}; later clicks only toggle the panel.
+type KaineAiPanel = { toggle: () => void };
+function KaineAiLauncher() {
+  const launchRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<KaineAiPanel | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const onClick = async () => {
+    if (panelRef.current) return panelRef.current.toggle();
+    if (busy || !launchRef.current) return;
+    setBusy(true);
+    setFailed(false);
+    const css = document.createElement("link");
+    try {
+      css.rel = "stylesheet";
+      css.href = "/assistant/kaine-ai.css?v=1";
+      const styled = new Promise((resolve, reject) => { css.onload = resolve; css.onerror = reject; });
+      document.head.append(css);
+      const moduleUrl = "/assistant/kaine-ai.js?v=1";
+      const [mod] = await Promise.all([import(/* @vite-ignore */ moduleUrl), styled]);
+      panelRef.current = mod.mount(launchRef.current) as KaineAiPanel;
+      panelRef.current.toggle();
+    } catch {
+      css.remove();
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <button
+        ref={launchRef}
+        className="kai-launch"
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-busy={busy || undefined}
+        aria-label="Kain³e AI"
+        title="Kain³e AI"
+        onClick={onClick}
+      >
+        <span className="kai-face"><img src="/assistant/ww.webp" alt="" width={40} height={44} /></span>
+      </button>
+      {failed && <p className="ai-notice" role="status">無法開啟 Kain³e AI，請再點一次。</p>}
+    </>
+  );
+}
+
 function DreamBackground({ mood }: { mood: "dream" | "dusk" }) {
   const reduceMotion = useReducedMotion();
   const colors = mood === "dream"
@@ -707,6 +758,7 @@ function App({ path }: { path?: string }) {
 
       </main>
 
+      {!isPersonalArchive && <KaineAiLauncher />}
     </MotionConfig>
   );
 }
