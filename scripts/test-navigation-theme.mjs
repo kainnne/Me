@@ -23,7 +23,9 @@ assert.match(app, /useReducer\(navigationThemeReducer, \{\s*menu: null,\s*mood: 
 assert.doesNotMatch(app, /kainnne-mood|prefers-color-scheme/);
 assert.match(app, /navigationRef\.current\.contains\(event\.target as Node\)/);
 assert.match(app, /aria-label="主要導覽" ref=\{navigationRef\}/);
-const labels = app.slice(app.indexOf('{disciplines.map'), app.indexOf('</motion.div>', app.indexOf('{disciplines.map')));
-assert.doesNotMatch(labels, /dispatchNavigation|switch site colors|切換網站色彩/);
-assert.match(labels, /aria-pressed=\{activeDisciplines\.includes\(index\)\}/);
-console.log('Navigation: open stays dark, menu switching stays dark, all close paths return light, title toggles, word selection does not switch the page theme.');
+// V14 (Kaine 2026-12-15): each of the six discipline buttons toggles light/dark mode.
+const labels = app.slice(app.indexOf('{disciplines.map'), app.indexOf('</div>', app.indexOf('{disciplines.map')));
+assert.match(labels, /onClick=\{\(\) => dispatchNavigation\(\{ type: "toggle-mood" \}\)\}/);
+assert.match(labels, /切換亮暗模式/);
+assert.doesNotMatch(labels, /aria-pressed/);
+console.log('Navigation: open stays dark, menu switching stays dark, all close paths return light, title and discipline buttons toggle light/dark.');
