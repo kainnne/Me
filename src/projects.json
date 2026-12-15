@@ -163,7 +163,8 @@
     "color": "lilac",
     "featured": true,
     "status": "live",
-    "href": "https://aurelodia.kainnne.com/"
+    "href": "https://aurelodia.kainnne.com/",
+    "logo": { "light": "/brand/aurelodia.svg", "dark": "/brand/aurelodia.svg" }
   },
   {
     "id": "about",

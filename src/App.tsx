@@ -11,8 +11,8 @@ import {
   Workflow,
   X,
 } from "lucide-react";
-import { MeshGradient } from "@paper-design/shaders-react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useLayoutEffect, useReducer, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import aboutEnglishContent from "./content/about.en.md?qa";
 import aboutChineseContent from "./content/about.md?qa";
@@ -26,7 +26,14 @@ const EMAIL = "ryanzhu@kainnne.com";
 const GMAIL = "kaine60649@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/kaine_z_/";
 const YOUTUBE_MUSIC = "https://music.youtube.com/channel/UCRk-djUeDdJ31-kcfAKKWwQ?si=engK-FXHeyWAduh6";
-const titleLetters = Array.from("Kaine.");
+import { flight } from "./flight";
+function Flight({language}:{language:SiteLanguage}){
+ const ref=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{if(ref.current)return flight(ref.current)},[])
+ return <button type="button" className="bird" ref={ref} aria-label={language==="en"?"Animate the bird":"KAINNNE \u98db\u9ce5\u52d5\u756b"}>
+ <canvas aria-hidden="true"/>{[0,1,2].map(i=><img key={i} src={"/wing"+i+".webp"} alt="" draggable={false} />)}
+ </button>
+}
 const disciplines = ["Knowledge", "AI", "Nuance", "Narrative", "Novelty", "Experience"];
 const brandTagline: Record<SiteLanguage, string> = {
   zh: "最前沿的 AI 技術，最細膩的人文藝術團隊。",
@@ -111,7 +118,7 @@ function PerformanceGallery() {
 function GeminiPortal({ language }: { language: SiteLanguage }) {
   return (
     <a id="gemini" className="gemini-entry intro-rise" style={{ "--intro-delay": "760ms" } as CSSProperties} href={assistantUrl(language)}>
-      <span className="gemini-entry-wordmark">Get Started</span>
+      <span className="gemini-entry-wordmark"><kain-ai-mark role="img" aria-label="KAIN³E AI" /></span>
     </a>
   );
 }
@@ -168,35 +175,7 @@ function KaineAiLauncher() {
 }
 
 function DreamBackground({ mood }: { mood: "dream" | "dusk" }) {
-  const reduceMotion = useReducedMotion();
-  const colors = mood === "dream"
-    ? ["#fffafc", "#ffd8e7", "#f6c8ff", "#cddcff", "#c9fff0", "#ffb7ce", "#ffffff"]
-    : ["#160b19", "#3c1733", "#56284c", "#273450", "#21463f", "#742d58"];
-
-  // The prerendered page paints a static CSS version of these colours; the WebGL mesh
-  // fades in over it once it has drawn, so the first paint and the live scene match.
-  const [live, setLive] = useState(false);
-  useEffect(() => {
-    let second = 0;
-    const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => setLive(true)); });
-    return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
-  }, []);
-
-  return (
-    <div className={`dream-background${live ? " is-live" : ""}`} aria-hidden="true">
-      <MeshGradient
-        colors={colors}
-        distortion={0.82}
-        swirl={0.42}
-        grainMixer={0.08}
-        grainOverlay={0.05}
-        speed={reduceMotion ? 0 : 0.16}
-        style={{ width: "100%", height: "100%" }}
-      />
-      <div className="dream-background-wash" />
-      <div className="dream-background-pointer" />
-    </div>
-  );
+ return <div className={"paper "+mood} aria-hidden="true" />
 }
 
 function usePageEffects() {
@@ -538,7 +517,6 @@ function App({ path }: { path?: string }) {
     return initialLanguage(window.location.search, saved);
   });
   const scrollProgress = usePageEffects();
-  const [activeDisciplines, setActiveDisciplines] = useState<number[]>([]);
 
   useLayoutEffect(() => {
     document.documentElement.dataset.mood = mood;
@@ -650,7 +628,7 @@ function App({ path }: { path?: string }) {
       <main id="main">
         <section id="top" className="hero section-shell">
           {isPersonalArchive && <PerformanceGallery />}
-          <div className="hero-center">
+          
             <p className="translate-note intro-rise" style={{ "--intro-delay": "0ms" } as CSSProperties}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8M8 3v2M10.5 5c-.6 3.6-2.8 6.4-6.5 8M6 8.5c1 1.8 2.6 3.2 4.6 4" /><path d="m12.5 21 4-9 4 9M14 18h5" /></svg>
               <span>
@@ -665,29 +643,15 @@ function App({ path }: { path?: string }) {
             >
               {personalIntroduction[language]}
             </p>}
-            <div className="hero-title-interaction">
-              <motion.h1 className="hero-title" aria-label="Kain³e" whileHover="hover" whileTap="hover">
+            <div className="hero-center"><Flight language={language}/><div className="hero-title-interaction">
+              <motion.h1 className="hero-title" aria-label="KAIN³E">
                 <button
                   className="brand-theme-trigger"
                   type="button"
                   aria-label={language === "en" ? "Kain³e — switch site colors" : "Kain³e：切換網站色彩"}
                   onClick={() => dispatchNavigation({ type: "toggle-mood" })}
                 >
-                {titleLetters.map((letter, index) => (
-                  <motion.span
-                    key={`${letter}-${index}`}
-                    className={letter === "n" ? "brand-cubed-n intro-letter" : "intro-letter"}
-                    style={{ "--letter-index": index } as CSSProperties}
-                    aria-hidden="true"
-                    variants={{
-                      hover: { y: index % 2 === 0 ? -6 : 4, transition: { type: "spring", stiffness: 260, damping: 17 } },
-                    }}
-                  >
-                    {letter}
-                    {letter === "n" && <sup className="brand-exponent">3</sup>}
-                  </motion.span>
-                ))}
-                </button>
+                <img src="/word.webp" alt="KAIN³E" className="signature" width="2235" height="495" /></button>
               </motion.h1>
             </div>
 
@@ -709,11 +673,8 @@ function App({ path }: { path?: string }) {
                   <button
                     className={`discipline discipline-${index + 1}`}
                     type="button"
-                    aria-label={discipline}
-                    aria-pressed={activeDisciplines.includes(index)}
-                    onClick={() => setActiveDisciplines(current => current.includes(index)
-                      ? current.filter(active => active !== index)
-                      : [...current, index])}
+                    aria-label={discipline + (language === "en" ? " — toggle light and dark mode" : "，切換亮暗模式")}
+                    onClick={() => dispatchNavigation({ type: "toggle-mood" })}
                   >
                     <span className="discipline-initial">{discipline === "AI" ? discipline : discipline[0]}</span>
                     {discipline !== "AI" && <span className="discipline-rest">{discipline.slice(1)}</span>}

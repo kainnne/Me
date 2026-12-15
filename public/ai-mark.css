@@ -1,0 +1,21 @@
+html[data-mood] #top #gemini,.demo{display:inline-flex;align-items:center;justify-content:flex-start;box-sizing:border-box;width:205px;min-height:54px;height:54px;padding:0 2px;cursor:pointer;background:transparent;border:0;box-shadow:none;border-radius:0;--mark-width:178px}
+html[data-mood] #top #gemini:before,html[data-mood] #top #gemini:after,html[data-mood] #top #gemini .gemini-entry-wordmark:after{content:none}
+html[data-mood] #top #gemini .gemini-entry-wordmark{display:block;filter:none;background:none}
+html[data-mood] #top #gemini:focus-visible,.demo:focus-visible{outline:2px solid #9576ad;outline-offset:4px}
+html[data-mood=dusk] #gemini kain-ai-mark,.night kain-ai-mark{--cobalt:#8abaff;--indigo:#6f8fff;--violet:#c09aff;--berry:#ff85ae;--petal:#ffd2e1;--under:#ecedff}
+@media(max-width:760px){html[data-mood] #top #gemini{justify-content:center}}
+#project-aurelodia .project-icon{background:#242642}
+#project-aurelodia .project-logo{width:35px;height:35px}
+#top .discipline-target{--mac:215 192 251}
+#top .discipline-target:nth-child(2){--mac:173 211 255}
+#top .discipline-target:nth-child(3){--mac:255 185 211}
+#top .discipline-target:nth-child(4){--mac:151 231 211}
+#top .discipline-target:nth-child(5){--mac:255 204 176}
+#top .discipline-target:nth-child(6){--mac:190 189 255}
+@media(hover:hover){
+html[data-mood] #top .hero-disciplines .discipline-target:hover .discipline{background:rgb(var(--mac)/.88);color:#1e2b49;transform:translateY(-2px)}
+html[data-mood] #top .hero-disciplines .discipline-target:hover .discipline span{color:inherit}
+}
+html[data-mood] #top .hero-disciplines .discipline-target .discipline:is(:focus-visible,:active){background:rgb(var(--mac));color:#1e2b49}
+html[data-mood] #top .hero-disciplines .discipline-target .discipline:is(:focus-visible,:active) span{color:inherit}
+html[data-mood] #top #gemini .gemini-entry-wordmark{color:inherit;-webkit-text-fill-color:currentColor}

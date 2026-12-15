@@ -20,3 +20,5 @@ if (container.hasChildNodes() && document.documentElement.dataset.prerender === 
 } else {
   createRoot(container).render(app);
 }
+
+import "./v2.css";

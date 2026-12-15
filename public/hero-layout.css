@@ -1,0 +1,59 @@
+/* Shared left edge for the wordmark, copy, keys and link. */
+#top .hero-center:has(#gemini){align-items:flex-start;text-align:left}
+@media(min-width:941px) and (min-height:501px){
+ #top .hero-center:has(#gemini){padding-inline:2% 50.96%;box-sizing:border-box}
+ #top .hero-center:has(#gemini) .hero-title-interaction{width:100%}
+}
+#top .hero-center:has(#gemini) .hero-tagline{margin:clamp(13px,1.2vw,19px) 0 0;width:100%;max-width:100%;text-align:left;text-wrap:balance}
+#top .hero-center:has(#gemini) .hero-disciplines{margin:20px 0 0;padding:0;gap:9px;width:min(100%,410px);grid-template-columns:repeat(3,minmax(0,1fr))}
+#top .hero-center:has(#gemini) .discipline{padding:9px 2px;min-height:38px;align-items:baseline}
+
+@media(max-width:940px) and (min-height:501px), (max-width:640px){
+ #top .hero-center:has(#gemini){width:min(100%,470px);margin-inline:auto}
+ #top .hero-center:has(#gemini) .bird{align-self:center}
+ #top .hero-center:has(#gemini) .hero-title-interaction{width:100%}
+ #top .hero-center:has(#gemini) .hero-disciplines{width:100%}
+}
+html[data-mood] #top #gemini{
+ --mark-width:164px;
+ width:222px;max-width:100%;height:56px;min-height:56px;justify-content:center;
+ margin:23px 0 4px;padding:0 20px;border:1px solid var(--glass-line);border-radius:19px;
+ background:linear-gradient(135deg,#ffffff40,transparent 68%,#d2def82b),var(--glass);
+ -webkit-backdrop-filter:blur(24px) saturate(1.35);backdrop-filter:blur(24px) saturate(1.35);
+ box-shadow:0 10px 30px -9px #34487430,inset 0 1px #ffffff85;
+ transition:transform .2s ease,box-shadow .2s ease,background-color .22s ease;transform:none;touch-action:manipulation
+}
+html[data-mood=dusk] #top #gemini{background:linear-gradient(138deg,#ffffff13,#98afed09),var(--glass);border-color:#d6e5ff35;box-shadow:0 10px 26px -12px #05081972,inset 0 1px #ffffff20}
+html[data-mood] #top #gemini .gemini-entry-wordmark{width:auto;line-height:0;display:block;margin:0;padding:0}
+@media(hover:hover){
+html[data-mood] #top #gemini:hover{transform:translateY(-2px);background-color:var(--glass-strong);box-shadow:0 12px 32px -10px #4e518d40,inset 0 1px #ffffff52}
+}
+html[data-mood] #top #gemini:focus-visible{outline:2px solid #8371cf;outline-offset:5px}
+html[data-mood] #top #gemini:active{transform:translateY(1px);box-shadow:inset 0 1px 5px #3449751a}
+@media(max-width:640px){
+ #top .hero-center:has(#gemini) .hero-disciplines{gap:7px;margin-top:16px;width:100%}
+ html[data-mood] #top #gemini{margin-top:19px;width:210px;height:52px;min-height:52px;--mark-width:152px}
+}
+@media(max-width:375px){#top .hero-center:has(#gemini) .discipline{font-size:clamp(9px,2.65vw,10px);letter-spacing:.035em}}
+@media(max-height:500px) and (min-width:641px){
+ #top .hero-center:has(#gemini){padding:0;justify-items:start;min-height:auto}
+ #top .hero-center:has(#gemini) .hero-title-interaction{width:min(98%,360px)}
+ #top .hero-center:has(#gemini) .bird{position:relative;align-self:center;inset:auto;transform:none}
+ #top .hero-center:has(#gemini) :is(.hero-tagline,.hero-disciplines){margin-top:10px}
+ html[data-mood] #top #gemini{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){html[data-mood] #top #gemini{transition:none}}
+
+#top .discipline-target:nth-child(1){--type:#663398;--initial:#7324bd}
+#top .discipline-target:nth-child(2){--type:#194d99;--initial:#144db2}
+#top .discipline-target:nth-child(3){--type:#98274f;--initial:#b10951}
+#top .discipline-target:nth-child(4){--type:#095d59;--initial:#00645a}
+#top .discipline-target:nth-child(5){--type:#8d3d22;--initial:#a73213}
+#top .discipline-target:nth-child(6){--type:#453694;--initial:#492cc3}
+#top .hero-disciplines .discipline span{transition:color .18s ease}
+@media(hover:hover){
+html[data-mood] #top .hero-disciplines .discipline-target:hover .discipline{background:color-mix(in srgb,rgb(var(--mac)) 74%,white);color:var(--type)}
+html[data-mood] #top .hero-disciplines .discipline-target:hover .discipline .discipline-initial{color:var(--initial)}
+}
+html[data-mood] #top .hero-disciplines .discipline-target .discipline:is(:active,:focus-visible){background:color-mix(in srgb,rgb(var(--mac)) 74%,white);color:var(--type)}
+html[data-mood] #top .hero-disciplines .discipline-target .discipline:is(:active,:focus-visible) .discipline-initial{color:var(--initial)}

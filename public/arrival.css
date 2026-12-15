@@ -1,0 +1,54 @@
+html.arriving,html.arriving body{overflow:hidden;overscroll-behavior:none}
+#premiere{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;touch-action:none;user-select:none}
+#flight{position:fixed;z-index:120;pointer-events:none;mix-blend-mode:multiply;max-width:none;opacity:0;mask-image:radial-gradient(ellipse,#000 39%,transparent 73%);filter:saturate(.8)}
+#letters{position:fixed;z-index:121;pointer-events:none;perspective:760px;filter:saturate(.75) contrast(.94)}
+#letters img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 70%}
+#meter{position:relative;font:500 12px/66px system-ui;color:#33435e;width:66px;text-align:center;font-variant-numeric:tabular-nums}
+#meter:before{content:"";position:absolute;inset:0;border:2px solid #dee7f4;border-right-color:#ee9cbd;border-top-color:#425c91;border-radius:50%;animation:orbitMeter 1s linear infinite}
+@keyframes orbitMeter{to{transform:rotate(1turn)}}
+
+html.arriving:not(.plume) #root .bird,html.arriving:not(.written) #root .hero-title-interaction,
+html.arriving:not(.copy) #root :is(.site-header,.translate-note,.hero-tagline,.hero-disciplines,.gemini-entry,.projects,.kai-launch,.site-language-switch){visibility:hidden!important}
+html{scrollbar-gutter:stable}
+html.plume #root .bird canvas{animation:arrive 1.25s ease both}
+html.arriving #root .bird img{transform:none!important}
+html.arriving #root .bird{pointer-events:none}
+html.arriving #root .bird img:not(:first-of-type){rotate:var(--flap,0deg)}
+html.arriving #root .bird img:last-of-type{rotate:var(--lower,0deg)}
+html.copy #root :is(.site-header,.translate-note,.hero-tagline,.hero-disciplines,.gemini-entry,.projects,.kai-launch,.site-language-switch){animation:arrive .62s cubic-bezier(.24,.55,.25,1) var(--in,0ms) backwards}
+html.copy .hero-disciplines{--in:90ms}
+html.copy :is(.gemini-entry,.site-header){--in:155ms}
+html.copy :is(.projects,.kai-launch){--in:235ms}
+html.landed #root .intro-rise{animation:none}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+#projects .project-card{background:linear-gradient(132deg,rgba(var(--tone),.33),rgba(var(--tone),.09) 62%,transparent),var(--glass)}
+#projects .project-card:after{background:rgba(var(--tone),.34)}
+#projects .tone-rose{--tone:255,116,155}
+#projects .tone-blue{--tone:69,151,255}
+#projects .tone-lilac{--tone:164,122,255}
+
+/* Keep the wordmark registered with its opening position. */
+#top .brand-theme-trigger .signature{transform:none;transition:filter .32s ease}
+#top .brand-theme-trigger:is(:hover,:focus-visible) .signature{filter:saturate(1.06) contrast(1.02) brightness(1.06)}
+#top .brand-theme-trigger:active .signature{filter:saturate(1.16) brightness(.95)}
+html[data-mood=dusk] #top .signature{filter:saturate(.91) brightness(1.29)}
+html[data-mood=dusk] #top .brand-theme-trigger:is(:hover,:focus-visible) .signature{filter:saturate(1.12) brightness(1.46)}
+#top .hero-disciplines .discipline{color:var(--ink);transition:background-color .24s,color .24s,transform .16s;box-shadow:none}
+#top .discipline .discipline-initial{color:var(--ink-strong);filter:none}
+#top .discipline:after{content:none}
+#top .discipline-target:hover .discipline,#top .discipline:focus-visible{transform:none;background:#293d60;color:#fff}
+#top .discipline-target:hover .discipline-initial,#top .discipline:focus-visible .discipline-initial{color:inherit}
+html[data-mood=dusk] #top .discipline-target:hover .discipline,html[data-mood=dusk] #top .discipline:focus-visible{background:#edf2fd;color:#172945}
+#top .discipline-target .discipline:active{transform:scale(.98)}
+#top #gemini{background:#1c2b48;transition:background-color .24s,transform .2s;box-shadow:0 6px 14px -10px #14244885}
+#top #gemini:hover{background:#273959}
+#top #gemini .gemini-entry-wordmark{display:flex;align-items:center;justify-content:center;filter:none;background:none}
+#top #gemini img{display:block;width:126px;height:auto;max-width:100%}
+@media(prefers-reduced-motion:reduce){#top .brand-theme-trigger .signature,#top .hero-disciplines .discipline,#top #gemini{transition:none}}
+html[data-mood] #top #gemini{background:#172944;border:1px solid #99b8e35c}
+html[data-mood] #top #gemini:hover{background:#243957}
+#top .discipline .discipline-rest{color:inherit}
+@media(hover:none){
+ html[data-mood] #top .discipline-target:hover .discipline{background:var(--glass);color:var(--ink);box-shadow:none}
+ html[data-mood] #top .discipline-target:hover .discipline .discipline-initial{color:var(--ink-strong)}
+}
