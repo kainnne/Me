@@ -167,6 +167,53 @@
     "logo": { "light": "/brand/aurelodia.svg", "dark": "/brand/aurelodia.svg" }
   },
   {
+    "id": "games",
+    "number": "06",
+    "title": "Kain³e Games",
+    "eyebrow": {
+      "en": "Browser mini games",
+      "zh": "網頁小遊戲"
+    },
+    "description": {
+      "en": "Small games, playable in the browser on phones and computers.",
+      "zh": "用手機或電腦的瀏覽器就能玩的小遊戲。"
+    },
+    "features": [
+      {
+        "en": "Tissue: pull, crumple, tear and toss",
+        "zh": "衛生紙：抽、揉、撕、丟"
+      },
+      {
+        "en": "Seven kinds of tissue",
+        "zh": "七種衛生紙"
+      },
+      {
+        "en": "Tissue box designer",
+        "zh": "紙盒設計"
+      },
+      {
+        "en": "Desktop and mobile",
+        "zh": "手機與電腦"
+      }
+    ],
+    "category": "product",
+    "tags": [
+      {
+        "en": "Mini games",
+        "zh": "小遊戲"
+      },
+      "WebGL"
+    ],
+    "color": "peach",
+    "featured": true,
+    "status": "live",
+    "href": "https://games.kainnne.com/",
+    "logo": {
+      "light": "/brand/games.svg",
+      "dark": "/brand/games.svg"
+    }
+  },
+  {
     "id": "about",
     "number": "07",
     "title": "About Me",
