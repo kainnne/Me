@@ -175,8 +175,8 @@
       "zh": "網頁小遊戲"
     },
     "description": {
-      "en": "A series of light browser games set in the same chicken world, sharing one pot of chips.",
-      "zh": "一整個系列的輕量小遊戲，雞都住在同一個世界，籌碼也互相通用。"
+      "en": "A whole 🐔 series of Kain³e games",
+      "zh": "一整個🐔系列的 Kain³e 遊戲集"
     },
     "features": [
       {
@@ -213,8 +213,8 @@
     "status": "live",
     "href": "https://games.kainnne.com/",
     "logo": {
-      "light": "/brand/games.svg",
-      "dark": "/brand/games.svg"
+      "light": "/brand/games-hen.svg",
+      "dark": "/brand/games-hen.svg"
     }
   },
   {
