@@ -180,20 +180,24 @@
     },
     "features": [
       {
-        "en": "Tissue: pull, crumple, tear and toss",
-        "zh": "衛生紙：抽、揉、撕、丟"
+        "en": "🐔 Palace",
+        "zh": "🐔皇宮"
       },
       {
-        "en": "Seven kinds of tissue",
-        "zh": "七種衛生紙"
+        "en": "Egg Stall, Gugu Diner",
+        "zh": "老母雞蛋攤、咕咕餐廳"
       },
       {
-        "en": "Tissue box designer",
-        "zh": "紙盒設計"
+        "en": "🚀🐔, 🐔 Boxing 🐔",
+        "zh": "🚀🐔、🐔拳皇🐔"
       },
       {
-        "en": "Desktop and mobile",
-        "zh": "手機與電腦"
+        "en": "Big Two, Dou Dizhu, Old Maid, Mahjong, Texas Hold’em",
+        "zh": "大老二、鬥地主、抽鬼牌、麻將、德州撲克"
+      },
+      {
+        "en": "Tissue",
+        "zh": "衛生紙"
       }
     ],
     "category": "product",
